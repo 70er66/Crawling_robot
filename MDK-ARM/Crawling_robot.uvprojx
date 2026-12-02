@@ -324,7 +324,7 @@
             <PlainCh>0</PlainCh>
             <Ropi>0</Ropi>
             <Rwpi>0</Rwpi>
-            <wLevel>3</wLevel>
+            <wLevel>1</wLevel>
             <uThumb>0</uThumb>
             <uSurpInc>0</uSurpInc>
             <uC99>1</uC99>
@@ -742,6 +742,18 @@
         </Group>
         <Group>
           <GroupName>LIB/APP</GroupName>
+          <Files>
+            <File>
+              <FileName>APP_Math.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\LIB\APP\Inc\APP_Math.h</FilePath>
+            </File>
+            <File>
+              <FileName>APP_Math.cpp</FileName>
+              <FileType>8</FileType>
+              <FilePath>..\LIB\APP\Src\APP_Math.cpp</FilePath>
+            </File>
+          </Files>
         </Group>
         <Group>
           <GroupName>LIB/Motor</GroupName>
@@ -750,6 +762,16 @@
               <FileName>Motor_Base.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\LIB\Motor\Inc\Motor_Base.h</FilePath>
+            </File>
+            <File>
+              <FileName>Motor_DM.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\LIB\Motor\Inc\Motor_DM.h</FilePath>
+            </File>
+            <File>
+              <FileName>Motor_DM.cpp</FileName>
+              <FileType>8</FileType>
+              <FilePath>..\LIB\Motor\Src\Motor_DM.cpp</FilePath>
             </File>
           </Files>
         </Group>

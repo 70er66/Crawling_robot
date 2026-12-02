@@ -11,6 +11,8 @@
 "crawling_robot\system_stm32f4xx.o"
 "crawling_robot\bsp_timestamp.o"
 "crawling_robot\bsp_can.o"
+"crawling_robot\app_math.o"
+"crawling_robot\motor_dm.o"
 "crawling_robot\stm32f4xx_hal_tim.o"
 "crawling_robot\stm32f4xx_hal_tim_ex.o"
 "crawling_robot\stm32f4xx_hal_can.o"

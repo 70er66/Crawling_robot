@@ -278,6 +278,54 @@ Section Cross References
     bsp_can.o(.rodata._ZTVN6CANbus9SchedTaskE) refers to bsp_can.o(.text._ZN6CANbus9SchedTask3runEv) for CANbus::SchedTask::run()
     bsp_can.o(.rodata._ZTVN6CANbus9SchedTaskE) refers to bsp_can.o(.text._ZN8RtosTask4loopEv) for RtosTask::loop()
     bsp_can.o(.rodata._ZTVN6CANbus9SchedTaskE) refers to bsp_can.o(.text._ZN8RtosTask15onOverrunSampleERKNS_8PerfStatEj) for RtosTask::onOverrunSample(RtosTask::PerfStat const&, unsigned int)
+    app_math.o(.text._ZN8APP_Math4fmodEff) refers to app_math.o(.text._ZNSt3__26__math5isnanB8nn200000Ef) for std::__2::__math::isnan[abi:nn200000](float)
+    app_math.o(.text._ZN8APP_Math4fmodEff) refers to app_math.o(.text._ZNSt3__26__math5isinfB8nn200000Ef) for std::__2::__math::isinf[abi:nn200000](float)
+    app_math.o(.text._ZN8APP_Math4fmodEff) refers to app_math.o(.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev) for std::__2::numeric_limits<float>::quiet_NaN[abi:nn200000]()
+    app_math.o(.text._ZN8APP_Math4fmodEff) refers to app_math.o(.text._ZNSt3__26__math4fmodB8nn200000Eff) for std::__2::__math::fmod[abi:nn200000](float, float)
+    app_math.o(.ARM.exidx.text._ZN8APP_Math4fmodEff) refers to app_math.o(.text._ZN8APP_Math4fmodEff) for [Anonymous Symbol]
+    app_math.o(.text._ZN8APP_Math5clampEfff) refers to app_math.o(.text._ZNSt3__26__math5isnanB8nn200000Ef) for std::__2::__math::isnan[abi:nn200000](float)
+    app_math.o(.text._ZN8APP_Math5clampEfff) refers to app_math.o(.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev) for std::__2::numeric_limits<float>::quiet_NaN[abi:nn200000]()
+    app_math.o(.ARM.exidx.text._ZN8APP_Math5clampEfff) refers to app_math.o(.text._ZN8APP_Math5clampEfff) for [Anonymous Symbol]
+    app_math.o(.text._ZN8APP_Math8deadbandEff) refers to app_math.o(.text._ZNSt3__26__math5isnanB8nn200000Ef) for std::__2::__math::isnan[abi:nn200000](float)
+    app_math.o(.text._ZN8APP_Math8deadbandEff) refers to app_math.o(.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev) for std::__2::numeric_limits<float>::quiet_NaN[abi:nn200000]()
+    app_math.o(.text._ZN8APP_Math8deadbandEff) refers to app_math.o(.text._ZNSt3__26__math4fabsB8nn200000Ef) for std::__2::__math::fabs[abi:nn200000](float)
+    app_math.o(.ARM.exidx.text._ZN8APP_Math8deadbandEff) refers to app_math.o(.text._ZN8APP_Math8deadbandEff) for [Anonymous Symbol]
+    app_math.o(.ARM.exidx.text._ZN8APP_Math8degToRadEf) refers to app_math.o(.text._ZN8APP_Math8degToRadEf) for [Anonymous Symbol]
+    app_math.o(.ARM.exidx.text._ZN8APP_Math8radToDegEf) refers to app_math.o(.text._ZN8APP_Math8radToDegEf) for [Anonymous Symbol]
+    app_math.o(.text._ZN8APP_Math12wrapAngleDegEf) refers to app_math.o(.text._ZN8APP_Math4fmodEff) for APP_Math::fmod(float, float)
+    app_math.o(.ARM.exidx.text._ZN8APP_Math12wrapAngleDegEf) refers to app_math.o(.text._ZN8APP_Math12wrapAngleDegEf) for [Anonymous Symbol]
+    app_math.o(.text._ZN8APP_Math12wrapAngleRadEf) refers to app_math.o(.text._ZN8APP_Math4fmodEff) for APP_Math::fmod(float, float)
+    app_math.o(.ARM.exidx.text._ZN8APP_Math12wrapAngleRadEf) refers to app_math.o(.text._ZN8APP_Math12wrapAngleRadEf) for [Anonymous Symbol]
+    motor_dm.o(.text._ZN8DM_MotorC2E12DM_MotorTypejjP6CANbus) refers to motor_dm.o(.text._ZN10Motor_BaseC2EjbP6CANbusbb) for Motor_Base::Motor_Base__sub_object(unsigned int, bool, CANbus*, bool, bool)
+    motor_dm.o(.text._ZN8DM_MotorC2E12DM_MotorTypejjP6CANbus) refers to motor_dm.o(.rodata._ZTV8DM_Motor) for vtable for DM_Motor
+    motor_dm.o(.ARM.exidx.text._ZN8DM_MotorC2E12DM_MotorTypejjP6CANbus) refers to motor_dm.o(.text._ZN8DM_MotorC2E12DM_MotorTypejjP6CANbus) for [Anonymous Symbol]
+    motor_dm.o(.text._ZN8DM_Motor14updateFeedbackERK8CanFrame) refers to motor_dm.o(.text._ZN8DM_Motor13uint_to_floatEiffi) for DM_Motor::uint_to_float(int, float, float, int)
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor14updateFeedbackERK8CanFrame) refers to motor_dm.o(.text._ZN8DM_Motor14updateFeedbackERK8CanFrame) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor13uint_to_floatEiffi) refers to motor_dm.o(.text._ZN8DM_Motor13uint_to_floatEiffi) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor19setTargetTotalAngleEff) refers to motor_dm.o(.text._ZN8DM_Motor19setTargetTotalAngleEff) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor12setTargetRPMEf) refers to motor_dm.o(.text._ZN8DM_Motor12setTargetRPMEf) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor6setMITEfffff) refers to motor_dm.o(.text._ZN8DM_Motor6setMITEfffff) for [Anonymous Symbol]
+    motor_dm.o(.text._ZNK8DM_Motor8getAngleEv) refers to app_math.o(.text._ZN8APP_Math4fmodEff) for APP_Math::fmod(float, float)
+    motor_dm.o(.ARM.exidx.text._ZNK8DM_Motor8getAngleEv) refers to motor_dm.o(.text._ZNK8DM_Motor8getAngleEv) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor13float_to_uintEfffi) refers to motor_dm.o(.text._ZN8DM_Motor13float_to_uintEfffi) for [Anonymous Symbol]
+    motor_dm.o(.text._ZN8DM_Motor11packCommandEP8CanFramej) refers to motor_dm.o(.text._ZN8DM_Motor13float_to_uintEfffi) for DM_Motor::float_to_uint(float, float, float, int)
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor11packCommandEP8CanFramej) refers to motor_dm.o(.text._ZN8DM_Motor11packCommandEP8CanFramej) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN8DM_Motor6updateEv) refers to motor_dm.o(.text._ZN8DM_Motor6updateEv) for [Anonymous Symbol]
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN8DM_MotorD2Ev) for DM_Motor::~DM_Motor__sub_object()
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN8DM_MotorD0Ev) for DM_Motor::~DM_Motor__deallocating()
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN8DM_Motor12setTargetRPMEf) for DM_Motor::setTargetRPM(float)
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN10Motor_Base16setTargetCurrentEf) for Motor_Base::setTargetCurrent(float)
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN10Motor_Base14setTargetAngleEf) for Motor_Base::setTargetAngle(float)
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN10Motor_Base19setTargetTotalAngleEf) for Motor_Base::setTargetTotalAngle(float)
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN10Motor_Base8setBrakeEf) for Motor_Base::setBrake(float)
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN8DM_Motor6updateEv) for DM_Motor::update()
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZNK10Motor_Base6getRPMEv) for Motor_Base::getRPM() const
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZNK10Motor_Base10getCurrentEv) for Motor_Base::getCurrent() const
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZNK8DM_Motor8getAngleEv) for DM_Motor::getAngle() const
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZNK8DM_Motor13getTotalAngleEv) for DM_Motor::getTotalAngle() const
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN8DM_Motor11packCommandEP8CanFramej) for DM_Motor::packCommand(CanFrame*, unsigned int)
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZN8DM_Motor14updateFeedbackERK8CanFrame) for DM_Motor::updateFeedback(CanFrame const&)
+    motor_dm.o(.rodata._ZTV8DM_Motor) refers to motor_dm.o(.text._ZNK8DM_Motor12matchesFrameERK8CanFrame) for DM_Motor::matchesFrame(CanFrame const&) const
     stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Init) refers to tim.o(.text.HAL_TIM_Base_MspInit) for HAL_TIM_Base_MspInit
     stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Init) refers to stm32f4xx_hal_tim.o(.text.TIM_Base_SetConfig) for TIM_Base_SetConfig
     stm32f4xx_hal_tim.o(.ARM.exidx.text.HAL_TIM_Base_Init) refers to stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_Init) for [Anonymous Symbol]
@@ -2109,6 +2157,18 @@ Section Cross References
     cxa_guard.cpp.o(.ARM.exidx.text.unlikely.__cxa_guard_acquire) refers to cxa_guard.cpp.o(.text.unlikely.__cxa_guard_acquire) for [Anonymous Symbol]
     cxa_guard.cpp.o(.ARM.exidx.text.unlikely.__cxa_guard_release) refers to cxa_guard.cpp.o(.text.unlikely.__cxa_guard_release) for [Anonymous Symbol]
     cxa_guard.cpp.o(.ARM.exidx.text.unlikely.__cxa_guard_abort) refers to cxa_guard.cpp.o(.text.unlikely.__cxa_guard_abort) for [Anonymous Symbol]
+    cxa_virtual.cpp.o(.text.__cxa_pure_virtual) refers to abort_message.cpp.o(.text.unlikely.abort_message) for abort_message
+    cxa_virtual.cpp.o(.ARM.exidx.text.__cxa_pure_virtual) refers to cxa_virtual.cpp.o(.text.__cxa_pure_virtual) for [Anonymous Symbol]
+    cxa_virtual.cpp.o(.text.__cxa_deleted_virtual) refers to abort_message.cpp.o(.text.unlikely.abort_message) for abort_message
+    cxa_virtual.cpp.o(.ARM.exidx.text.__cxa_deleted_virtual) refers to cxa_virtual.cpp.o(.text.__cxa_deleted_virtual) for [Anonymous Symbol]
+    fmodf.o(i.__hardfp_fmodf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    fmodf.o(i.__hardfp_fmodf) refers to frem_clz.o(x$fpl$frem) for _frem
+    fmodf.o(i.__hardfp_fmodf) refers to _rserrno.o(.text) for __set_errno
+    fmodf.o(i.__hardfp_fmodf) refers to funder.o(i.__mathlib_flt_invalid) for __mathlib_flt_invalid
+    fmodf.o(i.__softfp_fmodf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    fmodf.o(i.__softfp_fmodf) refers to fmodf.o(i.__hardfp_fmodf) for __hardfp_fmodf
+    fmodf.o(i.fmodf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    fmodf.o(i.fmodf) refers to fmodf.o(i.__hardfp_fmodf) for __hardfp_fmodf
     __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000A) for __rt_entry_li
     __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000D) for __rt_entry_main
     __rtentry.o(.ARM.Collect$$rtentry$$00000000) refers (Special) to __rtentry2.o(.ARM.Collect$$rtentry$$0000000C) for __rt_entry_postli_1
@@ -2188,6 +2248,7 @@ Section Cross References
     heap2_threads.o(i.realloc$realtime$concurrent) refers to h1_alloc.o(.text) for malloc
     heap2_threads.o(i.realloc$realtime$concurrent) refers to fdtree.o(i._FDTree_Delete) for _FDTree_Delete
     heap2_threads.o(i.realloc$realtime$concurrent) refers to rt_memcpy_w.o(.text) for __aeabi_memcpy4
+    _rserrno.o(.text) refers to rt_errno_addr_intlibspace.o(.text) for __aeabi_errno_addr
     atexit_aeabi.o(.text) refers to aeabi_atexit.o(.text) for __aeabi_atexit
     atexit_aeabi.o(.ARM.exidx) refers to atexit_aeabi.o(.text) for .text
     aeabi_atexit.o(.text) refers (Special) to cxa_finalize.o(.text) for __cxa_finalize
@@ -2200,6 +2261,8 @@ Section Cross References
     aeabi_atexit.o(.ARM.exidx) refers (Special) to atexit_init.o(.text) for _atexit_init
     aeabi_atexit.o(.ARM.exidx) refers to aeabi_atexit.o(.text) for .text
     fnaninf.o(x$fpl$fnaninf) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    frem_clz.o(x$fpl$frem) refers (Special) to usenofp.o(x$fpl$usenofp) for __I$use$fp
+    frem_clz.o(x$fpl$frem) refers to fnaninf.o(x$fpl$fnaninf) for __fpl_fnaninf
     new_helpers.cpp.o(.text._ZSt17__throw_bad_allocv) refers to verbose_abort.cpp.o(.text._ZNSt3__222__libcpp_verbose_abortEPKcz) for std::__2::__libcpp_verbose_abort(char const*, ...)
     new_helpers.cpp.o(.ARM.exidx.text._ZSt17__throw_bad_allocv) refers to new_helpers.cpp.o(.text._ZSt17__throw_bad_allocv) for [Anonymous Symbol]
     abort_message.cpp.o(.text.unlikely.abort_message) refers to abort.o(.text) for abort
@@ -2237,6 +2300,8 @@ Section Cross References
     rt_heap_descriptor_intlibspace.o(.text) refers to libspace.o(.bss) for __libspace_start
     rt_ddtor_pointer_addr.o(.text) refers to rt_ddtor_pointer_addr.o(.bss) for __rt_ddtor_pointer_addr_data
     rt_ddtor_pointer_addr_intlibspace.o(.text) refers to libspace.o(.bss) for __libspace_start
+    rt_errno_addr.o(.text) refers to rt_errno_addr.o(.bss) for __aeabi_errno_addr_data
+    rt_errno_addr_intlibspace.o(.text) refers to libspace.o(.bss) for __libspace_start
     init_alloc.o(.text) refers (Special) to hguard.o(.text) for __heap$guard
     init_alloc.o(.text) refers (Special) to libinit2.o(.ARM.Collect$$libinit$$00000007) for __rt_lib_init_heap_2
     init_alloc.o(.text) refers (Special) to maybetermalloc1.o(.text) for _maybe_terminate_alloc
@@ -2682,8 +2747,6 @@ Section Cross References
     assert_stdio.o(.text) refers to fputs.o(.text) for fputs
     assert_stdio.o(.text) refers to fflush.o(.text) for fflush
     assert_stdio.o(.text) refers to stdio_streams.o(.bss) for __stderr
-    rt_errno_addr.o(.text) refers to rt_errno_addr.o(.bss) for __aeabi_errno_addr_data
-    rt_errno_addr_intlibspace.o(.text) refers to libspace.o(.bss) for __libspace_start
     fflush.o(.text) refers to stdio.o(.text) for _fflush
     fflush.o(.text) refers to fseek.o(.text) for _fseek
     fflush.o(.text) refers to stdio_streams.o(.bss) for __stdin
@@ -2752,6 +2815,50 @@ Section Cross References
     bsp_can.o(.rodata._ZTV8RtosTask) refers to bsp_can.o(.text._ZN8RtosTask3runEv) for RtosTask::run()
     bsp_can.o(.rodata._ZTV8RtosTask) refers to bsp_can.o(.text._ZN8RtosTask4loopEv) for RtosTask::loop()
     bsp_can.o(.rodata._ZTV8RtosTask) refers to bsp_can.o(.text._ZN8RtosTask15onOverrunSampleERKNS_8PerfStatEj) for RtosTask::onOverrunSample(RtosTask::PerfStat const&, unsigned int)
+    app_math.o(.ARM.exidx.text._ZNSt3__26__math5isnanB8nn200000Ef) refers to app_math.o(.text._ZNSt3__26__math5isnanB8nn200000Ef) for [Anonymous Symbol]
+    app_math.o(.ARM.exidx.text._ZNSt3__26__math5isinfB8nn200000Ef) refers to app_math.o(.text._ZNSt3__26__math5isinfB8nn200000Ef) for [Anonymous Symbol]
+    app_math.o(.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev) refers to app_math.o(.text._ZNSt3__223__libcpp_numeric_limitsIfLb1EE9quiet_NaNB8nn200000Ev) for std::__2::__libcpp_numeric_limits<float, true>::quiet_NaN[abi:nn200000]()
+    app_math.o(.ARM.exidx.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev) refers to app_math.o(.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev) for [Anonymous Symbol]
+    app_math.o(.text._ZNSt3__26__math4fmodB8nn200000Eff) refers to fmodf.o(i.__hardfp_fmodf) for __hardfp_fmodf
+    app_math.o(.ARM.exidx.text._ZNSt3__26__math4fmodB8nn200000Eff) refers to app_math.o(.text._ZNSt3__26__math4fmodB8nn200000Eff) for [Anonymous Symbol]
+    app_math.o(.ARM.exidx.text._ZNSt3__26__math4fabsB8nn200000Ef) refers to app_math.o(.text._ZNSt3__26__math4fabsB8nn200000Ef) for [Anonymous Symbol]
+    app_math.o(.ARM.exidx.text._ZNSt3__223__libcpp_numeric_limitsIfLb1EE9quiet_NaNB8nn200000Ev) refers to app_math.o(.text._ZNSt3__223__libcpp_numeric_limitsIfLb1EE9quiet_NaNB8nn200000Ev) for [Anonymous Symbol]
+    motor_dm.o(.text._ZN10Motor_BaseC2EjbP6CANbusbb) refers to motor_dm.o(.rodata._ZTV10Motor_Base) for vtable for Motor_Base
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_BaseC2EjbP6CANbusbb) refers to motor_dm.o(.text._ZN10Motor_BaseC2EjbP6CANbusbb) for [Anonymous Symbol]
+    motor_dm.o(.text._ZN8DM_MotorD2Ev) refers to motor_dm.o(.text._ZN10Motor_BaseD2Ev) for Motor_Base::~Motor_Base__sub_object()
+    motor_dm.o(.ARM.exidx.text._ZN8DM_MotorD2Ev) refers to motor_dm.o(.text._ZN8DM_MotorD2Ev) for [Anonymous Symbol]
+    motor_dm.o(.text._ZN8DM_MotorD0Ev) refers to motor_dm.o(.text._ZN8DM_MotorD2Ev) for DM_Motor::~DM_Motor__sub_object()
+    motor_dm.o(.text._ZN8DM_MotorD0Ev) refers to new.cpp.o(.text._ZdlPvj) for operator delete(void*, unsigned int)
+    motor_dm.o(.ARM.exidx.text._ZN8DM_MotorD0Ev) refers to motor_dm.o(.text._ZN8DM_MotorD0Ev) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_Base16setTargetCurrentEf) refers to motor_dm.o(.text._ZN10Motor_Base16setTargetCurrentEf) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_Base14setTargetAngleEf) refers to motor_dm.o(.text._ZN10Motor_Base14setTargetAngleEf) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_Base19setTargetTotalAngleEf) refers to motor_dm.o(.text._ZN10Motor_Base19setTargetTotalAngleEf) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_Base8setBrakeEf) refers to motor_dm.o(.text._ZN10Motor_Base8setBrakeEf) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base6getRPMEv) refers to motor_dm.o(.text._ZNK10Motor_Base6getRPMEv) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base10getCurrentEv) refers to motor_dm.o(.text._ZNK10Motor_Base10getCurrentEv) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZNK8DM_Motor13getTotalAngleEv) refers to motor_dm.o(.text._ZNK8DM_Motor13getTotalAngleEv) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZNK8DM_Motor12matchesFrameERK8CanFrame) refers to motor_dm.o(.text._ZNK8DM_Motor12matchesFrameERK8CanFrame) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_BaseD2Ev) refers to motor_dm.o(.text._ZN10Motor_BaseD2Ev) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_BaseD0Ev) refers to motor_dm.o(.text._ZN10Motor_BaseD0Ev) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_Base12setTargetRPMEf) refers to motor_dm.o(.text._ZN10Motor_Base12setTargetRPMEf) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZN10Motor_Base6updateEv) refers to motor_dm.o(.text._ZN10Motor_Base6updateEv) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base8getAngleEv) refers to motor_dm.o(.text._ZNK10Motor_Base8getAngleEv) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base13getTotalAngleEv) refers to motor_dm.o(.text._ZNK10Motor_Base13getTotalAngleEv) for [Anonymous Symbol]
+    motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base12matchesFrameERK8CanFrame) refers to motor_dm.o(.text._ZNK10Motor_Base12matchesFrameERK8CanFrame) for [Anonymous Symbol]
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_BaseD2Ev) for Motor_Base::~Motor_Base__sub_object()
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_BaseD0Ev) for Motor_Base::~Motor_Base__deallocating()
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_Base12setTargetRPMEf) for Motor_Base::setTargetRPM(float)
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_Base16setTargetCurrentEf) for Motor_Base::setTargetCurrent(float)
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_Base14setTargetAngleEf) for Motor_Base::setTargetAngle(float)
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_Base19setTargetTotalAngleEf) for Motor_Base::setTargetTotalAngle(float)
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_Base8setBrakeEf) for Motor_Base::setBrake(float)
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZN10Motor_Base6updateEv) for Motor_Base::update()
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZNK10Motor_Base6getRPMEv) for Motor_Base::getRPM() const
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZNK10Motor_Base10getCurrentEv) for Motor_Base::getCurrent() const
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZNK10Motor_Base8getAngleEv) for Motor_Base::getAngle() const
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZNK10Motor_Base13getTotalAngleEv) for Motor_Base::getTotalAngle() const
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to cxa_virtual.cpp.o(.text.__cxa_pure_virtual) for __cxa_pure_virtual
+    motor_dm.o(.rodata._ZTV10Motor_Base) refers to motor_dm.o(.text._ZNK10Motor_Base12matchesFrameERK8CanFrame) for Motor_Base::matchesFrame(CanFrame const&) const
 
 
 ==============================================================================
@@ -2863,6 +2970,44 @@ Removing Unused input sections from the image.
     Removing bsp_can.o(.bss._ZGVZN6CANbus11getInstanceEP17CAN_HandleTypeDefE9instance1), (4 bytes).
     Removing bsp_can.o(.bss._ZZN6CANbus11getInstanceEP17CAN_HandleTypeDefE9instance2), (180 bytes).
     Removing bsp_can.o(.bss._ZGVZN6CANbus11getInstanceEP17CAN_HandleTypeDefE9instance2), (4 bytes).
+    Removing app_math.o(.text), (0 bytes).
+    Removing app_math.o(.text._ZN8APP_Math4fmodEff), (100 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZN8APP_Math4fmodEff), (8 bytes).
+    Removing app_math.o(.text._ZN8APP_Math5clampEfff), (162 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZN8APP_Math5clampEfff), (8 bytes).
+    Removing app_math.o(.text._ZN8APP_Math8deadbandEff), (128 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZN8APP_Math8deadbandEff), (8 bytes).
+    Removing app_math.o(.text._ZN8APP_Math8degToRadEf), (28 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZN8APP_Math8degToRadEf), (8 bytes).
+    Removing app_math.o(.text._ZN8APP_Math8radToDegEf), (28 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZN8APP_Math8radToDegEf), (8 bytes).
+    Removing app_math.o(.text._ZN8APP_Math12wrapAngleDegEf), (136 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZN8APP_Math12wrapAngleDegEf), (8 bytes).
+    Removing app_math.o(.text._ZN8APP_Math12wrapAngleRadEf), (168 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZN8APP_Math12wrapAngleRadEf), (8 bytes).
+    Removing motor_dm.o(.text), (0 bytes).
+    Removing motor_dm.o(.text._ZN8DM_MotorC2E12DM_MotorTypejjP6CANbus), (220 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_MotorC2E12DM_MotorTypejjP6CANbus), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor14updateFeedbackERK8CanFrame), (188 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor14updateFeedbackERK8CanFrame), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor13uint_to_floatEiffi), (84 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor13uint_to_floatEiffi), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor19setTargetTotalAngleEff), (72 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor19setTargetTotalAngleEff), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor12setTargetRPMEf), (48 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor12setTargetRPMEf), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor6setMITEfffff), (104 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor6setMITEfffff), (8 bytes).
+    Removing motor_dm.o(.text._ZNK8DM_Motor8getAngleEv), (36 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK8DM_Motor8getAngleEv), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor13float_to_uintEfffi), (90 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor13float_to_uintEfffi), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor11packCommandEP8CanFramej), (764 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor11packCommandEP8CanFramej), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_Motor6updateEv), (44 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_Motor6updateEv), (8 bytes).
+    Removing motor_dm.o(.rodata._ZTV8DM_Motor), (68 bytes).
+    Removing motor_dm.o(.bss._ZZN8DM_Motor11packCommandEP8CanFramejE8sendMsgs), (4 bytes).
     Removing stm32f4xx_hal_tim.o(.text), (0 bytes).
     Removing stm32f4xx_hal_tim.o(.ARM.exidx.text.HAL_TIM_Base_Init), (8 bytes).
     Removing stm32f4xx_hal_tim.o(.text.HAL_TIM_Base_MspInit), (8 bytes).
@@ -4134,6 +4279,11 @@ Removing Unused input sections from the image.
     Removing cxa_guard.cpp.o(.ARM.exidx.text.unlikely.__cxa_guard_release), (8 bytes).
     Removing cxa_guard.cpp.o(.text.unlikely.__cxa_guard_abort), (6 bytes).
     Removing cxa_guard.cpp.o(.ARM.exidx.text.unlikely.__cxa_guard_abort), (8 bytes).
+    Removing cxa_virtual.cpp.o(.text), (0 bytes).
+    Removing cxa_virtual.cpp.o(.text.__cxa_pure_virtual), (40 bytes).
+    Removing cxa_virtual.cpp.o(.ARM.exidx.text.__cxa_pure_virtual), (8 bytes).
+    Removing cxa_virtual.cpp.o(.text.__cxa_deleted_virtual), (44 bytes).
+    Removing cxa_virtual.cpp.o(.ARM.exidx.text.__cxa_deleted_virtual), (8 bytes).
     Removing new_helpers.cpp.o(.text), (0 bytes).
     Removing new_helpers.cpp.o(.text._ZSt17__throw_bad_allocv), (56 bytes).
     Removing new_helpers.cpp.o(.ARM.exidx.text._ZSt17__throw_bad_allocv), (8 bytes).
@@ -4219,8 +4369,57 @@ Removing Unused input sections from the image.
     Removing bsp_can.o(.ARM.exidx.text._ZN9RtosQueueI8CanFrameED2Ev), (8 bytes).
     Removing bsp_can.o(.bss._ZZN8RtosTask14ensureDWTReadyEvE14dwtInitialized), (1 bytes).
     Removing bsp_can.o(.rodata._ZTV8RtosTask), (28 bytes).
+    Removing app_math.o(.text._ZNSt3__26__math5isnanB8nn200000Ef), (26 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZNSt3__26__math5isnanB8nn200000Ef), (8 bytes).
+    Removing app_math.o(.text._ZNSt3__26__math5isinfB8nn200000Ef), (26 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZNSt3__26__math5isinfB8nn200000Ef), (8 bytes).
+    Removing app_math.o(.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev), (8 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZNSt3__214numeric_limitsIfE9quiet_NaNB8nn200000Ev), (8 bytes).
+    Removing app_math.o(.text._ZNSt3__26__math4fmodB8nn200000Eff), (28 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZNSt3__26__math4fmodB8nn200000Eff), (8 bytes).
+    Removing app_math.o(.text._ZNSt3__26__math4fabsB8nn200000Ef), (18 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZNSt3__26__math4fabsB8nn200000Ef), (8 bytes).
+    Removing app_math.o(.text._ZNSt3__223__libcpp_numeric_limitsIfLb1EE9quiet_NaNB8nn200000Ev), (12 bytes).
+    Removing app_math.o(.ARM.exidx.text._ZNSt3__223__libcpp_numeric_limitsIfLb1EE9quiet_NaNB8nn200000Ev), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_BaseC2EjbP6CANbusbb), (130 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_BaseC2EjbP6CANbusbb), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_MotorD2Ev), (20 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_MotorD2Ev), (8 bytes).
+    Removing motor_dm.o(.text._ZN8DM_MotorD0Ev), (26 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN8DM_MotorD0Ev), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_Base16setTargetCurrentEf), (12 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_Base16setTargetCurrentEf), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_Base14setTargetAngleEf), (12 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_Base14setTargetAngleEf), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_Base19setTargetTotalAngleEf), (12 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_Base19setTargetTotalAngleEf), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_Base8setBrakeEf), (12 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_Base8setBrakeEf), (8 bytes).
+    Removing motor_dm.o(.text._ZNK10Motor_Base6getRPMEv), (14 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base6getRPMEv), (8 bytes).
+    Removing motor_dm.o(.text._ZNK10Motor_Base10getCurrentEv), (14 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base10getCurrentEv), (8 bytes).
+    Removing motor_dm.o(.text._ZNK8DM_Motor13getTotalAngleEv), (40 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK8DM_Motor13getTotalAngleEv), (8 bytes).
+    Removing motor_dm.o(.text._ZNK8DM_Motor12matchesFrameERK8CanFrame), (74 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK8DM_Motor12matchesFrameERK8CanFrame), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_BaseD2Ev), (10 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_BaseD2Ev), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_BaseD0Ev), (6 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_BaseD0Ev), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_Base12setTargetRPMEf), (12 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_Base12setTargetRPMEf), (8 bytes).
+    Removing motor_dm.o(.text._ZN10Motor_Base6updateEv), (8 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZN10Motor_Base6updateEv), (8 bytes).
+    Removing motor_dm.o(.text._ZNK10Motor_Base8getAngleEv), (16 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base8getAngleEv), (8 bytes).
+    Removing motor_dm.o(.text._ZNK10Motor_Base13getTotalAngleEv), (16 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base13getTotalAngleEv), (8 bytes).
+    Removing motor_dm.o(.text._ZNK10Motor_Base12matchesFrameERK8CanFrame), (12 bytes).
+    Removing motor_dm.o(.ARM.exidx.text._ZNK10Motor_Base12matchesFrameERK8CanFrame), (8 bytes).
+    Removing motor_dm.o(.rodata._ZTV10Motor_Base), (68 bytes).
 
-1461 unused section(s) (total 93783 bytes) removed from the image.
+1553 unused section(s) (total 97315 bytes) removed from the image.
 
 ==============================================================================
 
@@ -4248,12 +4447,12 @@ Image Symbol Table
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_heap_descriptor_intlibspace.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_ddtor_pointer_addr.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_ddtor_pointer_addr_intlibspace.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_errno_addr.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_errno_addr_intlibspace.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_ctype_table.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_locale.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_locale_intlibspace.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  rt_errno_addr.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  rt_errno_addr_intlibspace.o ABSOLUTE
     ../clib/angel/scatter.s                  0x00000000   Number         0  __scatter.o ABSOLUTE
     ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  mutex_dummy.o ABSOLUTE
@@ -4280,6 +4479,7 @@ Image Symbol Table
     ../clib/btod.s                           0x00000000   Number         0  btod.o ABSOLUTE
     ../clib/btod_accurate.c                  0x00000000   Number         0  btod_accurate.o ABSOLUTE
     ../clib/btod_accurate.c                  0x00000000   Number         0  btod_accurate_common.o ABSOLUTE
+    ../clib/fenv.c                           0x00000000   Number         0  _rserrno.o ABSOLUTE
     ../clib/heap1.c                          0x00000000   Number         0  h1_alloc.o ABSOLUTE
     ../clib/heap1.c                          0x00000000   Number         0  h1_free.o ABSOLUTE
     ../clib/heap1.c                          0x00000000   Number         0  h1_memalign.o ABSOLUTE
@@ -4443,15 +4643,20 @@ Image Symbol Table
     ../fplib/ffltll.s                        0x00000000   Number         0  ffltll_clz.o ABSOLUTE
     ../fplib/fnaninf.s                       0x00000000   Number         0  fnaninf.o ABSOLUTE
     ../fplib/fpinit.s                        0x00000000   Number         0  fpinit.o ABSOLUTE
+    ../fplib/frem.s                          0x00000000   Number         0  frem_clz.o ABSOLUTE
     ../fplib/istatus.s                       0x00000000   Number         0  istatus.o ABSOLUTE
     ../fplib/printf1.s                       0x00000000   Number         0  printf1.o ABSOLUTE
     ../fplib/printf2.s                       0x00000000   Number         0  printf2.o ABSOLUTE
     ../fplib/printf2a.s                      0x00000000   Number         0  printf2a.o ABSOLUTE
     ../fplib/printf2b.s                      0x00000000   Number         0  printf2b.o ABSOLUTE
     ../fplib/usenofp.s                       0x00000000   Number         0  usenofp.o ABSOLUTE
+    ../mathlib/fmodf.c                       0x00000000   Number         0  fmodf.o ABSOLUTE
     ../mathlib/fpclassify.c                  0x00000000   Number         0  fpclassify.o ABSOLUTE
+    ../mathlib/funder.c                      0x00000000   Number         0  funder.o ABSOLUTE
+    APP_Math.cpp                             0x00000000   Number         0  app_math.o ABSOLUTE
     BSP_CAN.cpp                              0x00000000   Number         0  bsp_can.o ABSOLUTE
     BSP_TimeStamp.cpp                        0x00000000   Number         0  bsp_timestamp.o ABSOLUTE
+    Motor_DM.cpp                             0x00000000   Number         0  motor_dm.o ABSOLUTE
     Setup_ConfigInit.cpp                     0x00000000   Number         0  setup_configinit.o ABSOLUTE
     abort_message.cpp                        0x00000000   Number         0  abort_message.cpp.o ABSOLUTE
     can.c                                    0x00000000   Number         0  can.o ABSOLUTE
@@ -4460,6 +4665,7 @@ Image Symbol Table
     cxa_default_handlers.cpp                 0x00000000   Number         0  cxa_default_handlers.cpp.o ABSOLUTE
     cxa_guard.cpp                            0x00000000   Number         0  cxa_guard.cpp.o ABSOLUTE
     cxa_handlers.cpp                         0x00000000   Number         0  cxa_handlers.cpp.o ABSOLUTE
+    cxa_virtual.cpp                          0x00000000   Number         0  cxa_virtual.cpp.o ABSOLUTE
     dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
     event_groups.c                           0x00000000   Number         0  event_groups.o ABSOLUTE
     freertos.c                               0x00000000   Number         0  freertos.o ABSOLUTE
@@ -5284,77 +5490,77 @@ Memory Map of the image
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x000001ac   Data   RO            3    RESET               startup_stm32f427xx.o
-    0x080001ac   0x080001ac   0x00000008   Code   RO         1874  * !!!main             c_w.l(__main.o)
-    0x080001b4   0x080001b4   0x0000005c   Code   RO         2529    !!!scatter          c_w.l(__scatter.o)
-    0x08000210   0x08000210   0x0000001a   Code   RO         2533    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x080001ac   0x080001ac   0x00000008   Code   RO         1973  * !!!main             c_w.l(__main.o)
+    0x080001b4   0x080001b4   0x0000005c   Code   RO         2658    !!!scatter          c_w.l(__scatter.o)
+    0x08000210   0x08000210   0x0000001a   Code   RO         2662    !!handler_copy      c_w.l(__scatter_copy.o)
     0x0800022a   0x0800022a   0x00000002   PAD
-    0x0800022c   0x0800022c   0x00000002   Code   RO         2530    !!handler_null      c_w.l(__scatter.o)
+    0x0800022c   0x0800022c   0x00000002   Code   RO         2659    !!handler_null      c_w.l(__scatter.o)
     0x0800022e   0x0800022e   0x00000002   PAD
-    0x08000230   0x08000230   0x0000001c   Code   RO         2535    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x0800024c   0x0800024c   0x00000002   Code   RO         2211    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x0800024e   0x0800024e   0x00000004   Code   RO         2096    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2099    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2101    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2104    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2106    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2108    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2111    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2113    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2115    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2117    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2119    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2121    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2123    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2125    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2127    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2129    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2131    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2135    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2137    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2139    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000000   Code   RO         2141    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
-    0x08000252   0x08000252   0x00000002   Code   RO         2142    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
-    0x08000254   0x08000254   0x00000002   Code   RO         2476    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08000256   0x08000256   0x00000000   Code   RO         2213    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08000256   0x08000256   0x00000000   Code   RO         2215    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08000256   0x08000256   0x00000000   Code   RO         2218    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x08000256   0x08000256   0x00000000   Code   RO         2221    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x08000256   0x08000256   0x00000000   Code   RO         2223    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08000256   0x08000256   0x00000000   Code   RO         2226    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x08000256   0x08000256   0x00000002   Code   RO         2227    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08000258   0x08000258   0x00000000   Code   RO         1931    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000258   0x08000258   0x00000000   Code   RO         2041    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000258   0x08000258   0x00000006   Code   RO         2053    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x0800025e   0x0800025e   0x00000000   Code   RO         2043    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x0800025e   0x0800025e   0x00000004   Code   RO         2044    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x08000262   0x08000262   0x00000000   Code   RO         2046    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x08000262   0x08000262   0x00000008   Code   RO         2047    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x0800026a   0x0800026a   0x00000002   Code   RO         2233    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x0800026c   0x0800026c   0x00000000   Code   RO         2356    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x0800026c   0x0800026c   0x00000004   Code   RO         2357    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x08000270   0x08000270   0x00000006   Code   RO         2358    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x08000230   0x08000230   0x0000001c   Code   RO         2664    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x0800024c   0x0800024c   0x00000002   Code   RO         2345    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x0800024e   0x0800024e   0x00000004   Code   RO         2230    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2233    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2235    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2238    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2240    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2242    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2245    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2247    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2249    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2251    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2253    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2255    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2257    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2259    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2261    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2263    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2265    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2269    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2271    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2273    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000000   Code   RO         2275    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
+    0x08000252   0x08000252   0x00000002   Code   RO         2276    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
+    0x08000254   0x08000254   0x00000002   Code   RO         2610    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x08000256   0x08000256   0x00000000   Code   RO         2347    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x08000256   0x08000256   0x00000000   Code   RO         2349    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x08000256   0x08000256   0x00000000   Code   RO         2352    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x08000256   0x08000256   0x00000000   Code   RO         2355    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x08000256   0x08000256   0x00000000   Code   RO         2357    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x08000256   0x08000256   0x00000000   Code   RO         2360    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x08000256   0x08000256   0x00000002   Code   RO         2361    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x08000258   0x08000258   0x00000000   Code   RO         2042    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08000258   0x08000258   0x00000000   Code   RO         2170    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08000258   0x08000258   0x00000006   Code   RO         2182    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x0800025e   0x0800025e   0x00000000   Code   RO         2172    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x0800025e   0x0800025e   0x00000004   Code   RO         2173    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x08000262   0x08000262   0x00000000   Code   RO         2175    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x08000262   0x08000262   0x00000008   Code   RO         2176    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x0800026a   0x0800026a   0x00000002   Code   RO         2367    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x0800026c   0x0800026c   0x00000000   Code   RO         2490    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x0800026c   0x0800026c   0x00000004   Code   RO         2491    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x08000270   0x08000270   0x00000006   Code   RO         2492    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x08000276   0x08000276   0x00000002   PAD
     0x08000278   0x08000278   0x00000040   Code   RO            4    .text               startup_stm32f427xx.o
-    0x080002b8   0x080002b8   0x000000f0   Code   RO         1854    .text               c_w.l(lludivv7m.o)
-    0x080003a8   0x080003a8   0x0000008a   Code   RO         1862    .text               c_w.l(rt_memcpy_v6.o)
-    0x08000432   0x08000432   0x00000010   Code   RO         1866    .text               c_w.l(aeabi_memset4.o)
-    0x08000442   0x08000442   0x0000004e   Code   RO         1870    .text               c_w.l(rt_memclr_w.o)
-    0x08000490   0x08000490   0x00000006   Code   RO         1872    .text               c_w.l(heapauxi.o)
-    0x08000496   0x08000496   0x00000064   Code   RO         2008    .text               c_w.l(rt_memcpy_w.o)
-    0x080004fa   0x080004fa   0x00000016   Code   RO         2085    .text               c_w.l(abort.o)
-    0x08000510   0x08000510   0x0000000c   Code   RO         2160    .text               c_w.l(sys_exit.o)
-    0x0800051c   0x0800051c   0x00000008   Code   RO         2166    .text               c_w.l(libspace.o)
-    0x08000524   0x08000524   0x0000004a   Code   RO         2169    .text               c_w.l(sys_stackheap_outer.o)
-    0x0800056e   0x0800056e   0x00000012   Code   RO         2187    .text               c_w.l(exit.o)
-    0x08000580   0x08000580   0x0000000e   Code   RO         2189    .text               c_w.l(defsig_abrt_outer.o)
-    0x0800058e   0x0800058e   0x00000002   Code   RO         2230    .text               c_w.l(use_no_semi.o)
-    0x08000590   0x08000590   0x00000000   Code   RO         2232    .text               c_w.l(indicate_semi.o)
-    0x08000590   0x08000590   0x0000000a   Code   RO         2332    .text               c_w.l(defsig_exit.o)
+    0x080002b8   0x080002b8   0x000000f0   Code   RO         1953    .text               c_w.l(lludivv7m.o)
+    0x080003a8   0x080003a8   0x0000008a   Code   RO         1961    .text               c_w.l(rt_memcpy_v6.o)
+    0x08000432   0x08000432   0x00000010   Code   RO         1965    .text               c_w.l(aeabi_memset4.o)
+    0x08000442   0x08000442   0x0000004e   Code   RO         1969    .text               c_w.l(rt_memclr_w.o)
+    0x08000490   0x08000490   0x00000006   Code   RO         1971    .text               c_w.l(heapauxi.o)
+    0x08000496   0x08000496   0x00000064   Code   RO         2121    .text               c_w.l(rt_memcpy_w.o)
+    0x080004fa   0x080004fa   0x00000016   Code   RO         2219    .text               c_w.l(abort.o)
+    0x08000510   0x08000510   0x0000000c   Code   RO         2294    .text               c_w.l(sys_exit.o)
+    0x0800051c   0x0800051c   0x00000008   Code   RO         2300    .text               c_w.l(libspace.o)
+    0x08000524   0x08000524   0x0000004a   Code   RO         2303    .text               c_w.l(sys_stackheap_outer.o)
+    0x0800056e   0x0800056e   0x00000012   Code   RO         2321    .text               c_w.l(exit.o)
+    0x08000580   0x08000580   0x0000000e   Code   RO         2323    .text               c_w.l(defsig_abrt_outer.o)
+    0x0800058e   0x0800058e   0x00000002   Code   RO         2364    .text               c_w.l(use_no_semi.o)
+    0x08000590   0x08000590   0x00000000   Code   RO         2366    .text               c_w.l(indicate_semi.o)
+    0x08000590   0x08000590   0x0000000a   Code   RO         2466    .text               c_w.l(defsig_exit.o)
     0x0800059a   0x0800059a   0x00000002   PAD
-    0x0800059c   0x0800059c   0x00000030   Code   RO         2334    .text               c_w.l(defsig_abrt_inner.o)
-    0x080005cc   0x080005cc   0x00000032   Code   RO         2409    .text               c_w.l(defsig_general.o)
-    0x080005fe   0x080005fe   0x0000000e   Code   RO         2417    .text               c_w.l(sys_wrch.o)
-    0x0800060c   0x0800060c   0x00000014   Code   RO         1845    .text.ALL_Setup_ConfigInit  setup_configinit.o
+    0x0800059c   0x0800059c   0x00000030   Code   RO         2468    .text               c_w.l(defsig_abrt_inner.o)
+    0x080005cc   0x080005cc   0x00000032   Code   RO         2543    .text               c_w.l(defsig_general.o)
+    0x080005fe   0x080005fe   0x0000000e   Code   RO         2551    .text               c_w.l(sys_wrch.o)
+    0x0800060c   0x0800060c   0x00000014   Code   RO         1944    .text.ALL_Setup_ConfigInit  setup_configinit.o
     0x08000620   0x08000620   0x00000004   Code   RO           87    .text.BusFault_Handler  stm32f4xx_it.o
     0x08000624   0x08000624   0x00000010   Code   RO           95    .text.CAN1_RX0_IRQHandler  stm32f4xx_it.o
     0x08000634   0x08000634   0x00000010   Code   RO           97    .text.CAN1_RX1_IRQHandler  stm32f4xx_it.o
@@ -5370,73 +5576,73 @@ Memory Map of the image
     0x080006ae   0x080006ae   0x00000002   PAD
     0x080006b0   0x080006b0   0x000000f6   Code   RO          213    .text.HAL_CAN_ErrorCallback  bsp_can.o
     0x080007a6   0x080007a6   0x00000002   PAD
-    0x080007a8   0x080007a8   0x0000000c   Code   RO          696    .text.HAL_CAN_GetError  stm32f4xx_hal_can.o
-    0x080007b4   0x080007b4   0x00000052   Code   RO          660    .text.HAL_CAN_GetRxFifoFillLevel  stm32f4xx_hal_can.o
+    0x080007a8   0x080007a8   0x0000000c   Code   RO          795    .text.HAL_CAN_GetError  stm32f4xx_hal_can.o
+    0x080007b4   0x080007b4   0x00000052   Code   RO          759    .text.HAL_CAN_GetRxFifoFillLevel  stm32f4xx_hal_can.o
     0x08000806   0x08000806   0x00000002   PAD
-    0x08000808   0x08000808   0x00000212   Code   RO          658    .text.HAL_CAN_GetRxMessage  stm32f4xx_hal_can.o
+    0x08000808   0x08000808   0x00000212   Code   RO          757    .text.HAL_CAN_GetRxMessage  stm32f4xx_hal_can.o
     0x08000a1a   0x08000a1a   0x00000002   PAD
-    0x08000a1c   0x08000a1c   0x000003f2   Code   RO          666    .text.HAL_CAN_IRQHandler  stm32f4xx_hal_can.o
+    0x08000a1c   0x08000a1c   0x000003f2   Code   RO          765    .text.HAL_CAN_IRQHandler  stm32f4xx_hal_can.o
     0x08000e0e   0x08000e0e   0x00000002   PAD
-    0x08000e10   0x08000e10   0x000001de   Code   RO          628    .text.HAL_CAN_Init  stm32f4xx_hal_can.o
+    0x08000e10   0x08000e10   0x000001de   Code   RO          727    .text.HAL_CAN_Init  stm32f4xx_hal_can.o
     0x08000fee   0x08000fee   0x00000002   PAD
     0x08000ff0   0x08000ff0   0x0000025c   Code   RO           53    .text.HAL_CAN_MspInit  can.o
-    0x0800124c   0x0800124c   0x00000008   Code   RO          680    .text.HAL_CAN_RxFifo0FullCallback  stm32f4xx_hal_can.o
+    0x0800124c   0x0800124c   0x00000008   Code   RO          779    .text.HAL_CAN_RxFifo0FullCallback  stm32f4xx_hal_can.o
     0x08001254   0x08001254   0x0000004c   Code   RO          215    .text.HAL_CAN_RxFifo0MsgPendingCallback  bsp_can.o
-    0x080012a0   0x080012a0   0x00000008   Code   RO          684    .text.HAL_CAN_RxFifo1FullCallback  stm32f4xx_hal_can.o
-    0x080012a8   0x080012a8   0x00000008   Code   RO          686    .text.HAL_CAN_RxFifo1MsgPendingCallback  stm32f4xx_hal_can.o
-    0x080012b0   0x080012b0   0x00000008   Code   RO          688    .text.HAL_CAN_SleepCallback  stm32f4xx_hal_can.o
-    0x080012b8   0x080012b8   0x00000008   Code   RO          670    .text.HAL_CAN_TxMailbox0AbortCallback  stm32f4xx_hal_can.o
-    0x080012c0   0x080012c0   0x00000008   Code   RO          668    .text.HAL_CAN_TxMailbox0CompleteCallback  stm32f4xx_hal_can.o
-    0x080012c8   0x080012c8   0x00000008   Code   RO          674    .text.HAL_CAN_TxMailbox1AbortCallback  stm32f4xx_hal_can.o
-    0x080012d0   0x080012d0   0x00000008   Code   RO          672    .text.HAL_CAN_TxMailbox1CompleteCallback  stm32f4xx_hal_can.o
-    0x080012d8   0x080012d8   0x00000008   Code   RO          678    .text.HAL_CAN_TxMailbox2AbortCallback  stm32f4xx_hal_can.o
-    0x080012e0   0x080012e0   0x00000008   Code   RO          676    .text.HAL_CAN_TxMailbox2CompleteCallback  stm32f4xx_hal_can.o
-    0x080012e8   0x080012e8   0x00000008   Code   RO          690    .text.HAL_CAN_WakeUpFromRxMsgCallback  stm32f4xx_hal_can.o
-    0x080012f0   0x080012f0   0x000003ee   Code   RO          863    .text.HAL_GPIO_Init  stm32f4xx_hal_gpio.o
+    0x080012a0   0x080012a0   0x00000008   Code   RO          783    .text.HAL_CAN_RxFifo1FullCallback  stm32f4xx_hal_can.o
+    0x080012a8   0x080012a8   0x00000008   Code   RO          785    .text.HAL_CAN_RxFifo1MsgPendingCallback  stm32f4xx_hal_can.o
+    0x080012b0   0x080012b0   0x00000008   Code   RO          787    .text.HAL_CAN_SleepCallback  stm32f4xx_hal_can.o
+    0x080012b8   0x080012b8   0x00000008   Code   RO          769    .text.HAL_CAN_TxMailbox0AbortCallback  stm32f4xx_hal_can.o
+    0x080012c0   0x080012c0   0x00000008   Code   RO          767    .text.HAL_CAN_TxMailbox0CompleteCallback  stm32f4xx_hal_can.o
+    0x080012c8   0x080012c8   0x00000008   Code   RO          773    .text.HAL_CAN_TxMailbox1AbortCallback  stm32f4xx_hal_can.o
+    0x080012d0   0x080012d0   0x00000008   Code   RO          771    .text.HAL_CAN_TxMailbox1CompleteCallback  stm32f4xx_hal_can.o
+    0x080012d8   0x080012d8   0x00000008   Code   RO          777    .text.HAL_CAN_TxMailbox2AbortCallback  stm32f4xx_hal_can.o
+    0x080012e0   0x080012e0   0x00000008   Code   RO          775    .text.HAL_CAN_TxMailbox2CompleteCallback  stm32f4xx_hal_can.o
+    0x080012e8   0x080012e8   0x00000008   Code   RO          789    .text.HAL_CAN_WakeUpFromRxMsgCallback  stm32f4xx_hal_can.o
+    0x080012f0   0x080012f0   0x000003ee   Code   RO          962    .text.HAL_GPIO_Init  stm32f4xx_hal_gpio.o
     0x080016de   0x080016de   0x00000002   PAD
-    0x080016e0   0x080016e0   0x0000000c   Code   RO         1094    .text.HAL_GetTick   stm32f4xx_hal.o
-    0x080016ec   0x080016ec   0x0000001a   Code   RO         1092    .text.HAL_IncTick   stm32f4xx_hal.o
+    0x080016e0   0x080016e0   0x0000000c   Code   RO         1193    .text.HAL_GetTick   stm32f4xx_hal.o
+    0x080016ec   0x080016ec   0x0000001a   Code   RO         1191    .text.HAL_IncTick   stm32f4xx_hal.o
     0x08001706   0x08001706   0x00000002   PAD
-    0x08001708   0x08001708   0x00000036   Code   RO         1082    .text.HAL_Init      stm32f4xx_hal.o
+    0x08001708   0x08001708   0x00000036   Code   RO         1181    .text.HAL_Init      stm32f4xx_hal.o
     0x0800173e   0x0800173e   0x00000002   PAD
     0x08001740   0x08001740   0x000000dc   Code   RO          128    .text.HAL_InitTick  stm32f4xx_hal_timebase_tim.o
     0x0800181c   0x0800181c   0x00000058   Code   RO          120    .text.HAL_MspInit   stm32f4xx_hal_msp.o
-    0x08001874   0x08001874   0x00000014   Code   RO         1017    .text.HAL_NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
-    0x08001888   0x08001888   0x00000032   Code   RO         1009    .text.HAL_NVIC_SetPriority  stm32f4xx_hal_cortex.o
+    0x08001874   0x08001874   0x00000014   Code   RO         1116    .text.HAL_NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
+    0x08001888   0x08001888   0x00000032   Code   RO         1108    .text.HAL_NVIC_SetPriority  stm32f4xx_hal_cortex.o
     0x080018ba   0x080018ba   0x00000002   PAD
-    0x080018bc   0x080018bc   0x00000010   Code   RO         1005    .text.HAL_NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
-    0x080018cc   0x080018cc   0x000000be   Code   RO          992    .text.HAL_PWREx_EnableOverDrive  stm32f4xx_hal_pwr_ex.o
+    0x080018bc   0x080018bc   0x00000010   Code   RO         1104    .text.HAL_NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
+    0x080018cc   0x080018cc   0x000000be   Code   RO         1091    .text.HAL_PWREx_EnableOverDrive  stm32f4xx_hal_pwr_ex.o
     0x0800198a   0x0800198a   0x00000002   PAD
-    0x0800198c   0x0800198c   0x00000262   Code   RO          711    .text.HAL_RCC_ClockConfig  stm32f4xx_hal_rcc.o
+    0x0800198c   0x0800198c   0x00000262   Code   RO          810    .text.HAL_RCC_ClockConfig  stm32f4xx_hal_rcc.o
     0x08001bee   0x08001bee   0x00000002   PAD
-    0x08001bf0   0x08001bf0   0x00000054   Code   RO          729    .text.HAL_RCC_GetClockConfig  stm32f4xx_hal_rcc.o
-    0x08001c44   0x08001c44   0x0000000c   Code   RO          721    .text.HAL_RCC_GetHCLKFreq  stm32f4xx_hal_rcc.o
-    0x08001c50   0x08001c50   0x00000022   Code   RO          723    .text.HAL_RCC_GetPCLK1Freq  stm32f4xx_hal_rcc.o
+    0x08001bf0   0x08001bf0   0x00000054   Code   RO          828    .text.HAL_RCC_GetClockConfig  stm32f4xx_hal_rcc.o
+    0x08001c44   0x08001c44   0x0000000c   Code   RO          820    .text.HAL_RCC_GetHCLKFreq  stm32f4xx_hal_rcc.o
+    0x08001c50   0x08001c50   0x00000022   Code   RO          822    .text.HAL_RCC_GetPCLK1Freq  stm32f4xx_hal_rcc.o
     0x08001c72   0x08001c72   0x00000002   PAD
-    0x08001c74   0x08001c74   0x00000022   Code   RO          725    .text.HAL_RCC_GetPCLK2Freq  stm32f4xx_hal_rcc.o
+    0x08001c74   0x08001c74   0x00000022   Code   RO          824    .text.HAL_RCC_GetPCLK2Freq  stm32f4xx_hal_rcc.o
     0x08001c96   0x08001c96   0x00000002   PAD
-    0x08001c98   0x08001c98   0x000000e6   Code   RO          713    .text.HAL_RCC_GetSysClockFreq  stm32f4xx_hal_rcc.o
+    0x08001c98   0x08001c98   0x000000e6   Code   RO          812    .text.HAL_RCC_GetSysClockFreq  stm32f4xx_hal_rcc.o
     0x08001d7e   0x08001d7e   0x00000002   PAD
-    0x08001d80   0x08001d80   0x000006be   Code   RO          709    .text.HAL_RCC_OscConfig  stm32f4xx_hal_rcc.o
+    0x08001d80   0x08001d80   0x000006be   Code   RO          808    .text.HAL_RCC_OscConfig  stm32f4xx_hal_rcc.o
     0x0800243e   0x0800243e   0x00000002   PAD
-    0x08002440   0x08002440   0x00000008   Code   RO          615    .text.HAL_TIMEx_BreakCallback  stm32f4xx_hal_tim_ex.o
-    0x08002448   0x08002448   0x00000008   Code   RO          611    .text.HAL_TIMEx_CommutCallback  stm32f4xx_hal_tim_ex.o
-    0x08002450   0x08002450   0x00000122   Code   RO          605    .text.HAL_TIMEx_MasterConfigSynchronization  stm32f4xx_hal_tim_ex.o
+    0x08002440   0x08002440   0x00000008   Code   RO          714    .text.HAL_TIMEx_BreakCallback  stm32f4xx_hal_tim_ex.o
+    0x08002448   0x08002448   0x00000008   Code   RO          710    .text.HAL_TIMEx_CommutCallback  stm32f4xx_hal_tim_ex.o
+    0x08002450   0x08002450   0x00000122   Code   RO          704    .text.HAL_TIMEx_MasterConfigSynchronization  stm32f4xx_hal_tim_ex.o
     0x08002572   0x08002572   0x00000002   PAD
-    0x08002574   0x08002574   0x0000009c   Code   RO          292    .text.HAL_TIM_Base_Init  stm32f4xx_hal_tim.o
+    0x08002574   0x08002574   0x0000009c   Code   RO          391    .text.HAL_TIM_Base_Init  stm32f4xx_hal_tim.o
     0x08002610   0x08002610   0x00000052   Code   RO           69    .text.HAL_TIM_Base_MspInit  tim.o
     0x08002662   0x08002662   0x00000002   PAD
-    0x08002664   0x08002664   0x000000f6   Code   RO          306    .text.HAL_TIM_Base_Start_IT  stm32f4xx_hal_tim.o
+    0x08002664   0x08002664   0x000000f6   Code   RO          405    .text.HAL_TIM_Base_Start_IT  stm32f4xx_hal_tim.o
     0x0800275a   0x0800275a   0x00000002   PAD
-    0x0800275c   0x0800275c   0x00000184   Code   RO          484    .text.HAL_TIM_ConfigClockSource  stm32f4xx_hal_tim.o
-    0x080028e0   0x080028e0   0x00000008   Code   RO          428    .text.HAL_TIM_IC_CaptureCallback  stm32f4xx_hal_tim.o
-    0x080028e8   0x080028e8   0x0000021a   Code   RO          426    .text.HAL_TIM_IRQHandler  stm32f4xx_hal_tim.o
+    0x0800275c   0x0800275c   0x00000184   Code   RO          583    .text.HAL_TIM_ConfigClockSource  stm32f4xx_hal_tim.o
+    0x080028e0   0x080028e0   0x00000008   Code   RO          527    .text.HAL_TIM_IC_CaptureCallback  stm32f4xx_hal_tim.o
+    0x080028e8   0x080028e8   0x0000021a   Code   RO          525    .text.HAL_TIM_IRQHandler  stm32f4xx_hal_tim.o
     0x08002b02   0x08002b02   0x00000002   PAD
-    0x08002b04   0x08002b04   0x00000008   Code   RO          430    .text.HAL_TIM_OC_DelayElapsedCallback  stm32f4xx_hal_tim.o
-    0x08002b0c   0x08002b0c   0x00000008   Code   RO          432    .text.HAL_TIM_PWM_PulseFinishedCallback  stm32f4xx_hal_tim.o
+    0x08002b04   0x08002b04   0x00000008   Code   RO          529    .text.HAL_TIM_OC_DelayElapsedCallback  stm32f4xx_hal_tim.o
+    0x08002b0c   0x08002b0c   0x00000008   Code   RO          531    .text.HAL_TIM_PWM_PulseFinishedCallback  stm32f4xx_hal_tim.o
     0x08002b14   0x08002b14   0x0000003a   Code   RO           17    .text.HAL_TIM_PeriodElapsedCallback  main.o
     0x08002b4e   0x08002b4e   0x00000002   PAD
-    0x08002b50   0x08002b50   0x00000008   Code   RO          436    .text.HAL_TIM_TriggerCallback  stm32f4xx_hal_tim.o
+    0x08002b50   0x08002b50   0x00000008   Code   RO          535    .text.HAL_TIM_TriggerCallback  stm32f4xx_hal_tim.o
     0x08002b58   0x08002b58   0x00000004   Code   RO           83    .text.HardFault_Handler  stm32f4xx_it.o
     0x08002b5c   0x08002b5c   0x0000004e   Code   RO           49    .text.MX_CAN1_Init  can.o
     0x08002baa   0x08002baa   0x00000002   PAD
@@ -5447,26 +5653,26 @@ Memory Map of the image
     0x08002c8c   0x08002c8c   0x00000084   Code   RO           67    .text.MX_TIM4_Init  tim.o
     0x08002d10   0x08002d10   0x00000004   Code   RO           85    .text.MemManage_Handler  stm32f4xx_it.o
     0x08002d14   0x08002d14   0x00000004   Code   RO           81    .text.NMI_Handler   stm32f4xx_it.o
-    0x08002d18   0x08002d18   0x0000006c   Code   RO         1015    .text.NVIC_EncodePriority  stm32f4xx_hal_cortex.o
+    0x08002d18   0x08002d18   0x0000006c   Code   RO         1114    .text.NVIC_EncodePriority  stm32f4xx_hal_cortex.o
     0x08002d84   0x08002d84   0x0000000c   PAD
-    0x08002d90   0x08002d90   0x00000064   Code   RO         1829    .text.PendSV_Handler  port.o
+    0x08002d90   0x08002d90   0x00000064   Code   RO         1928    .text.PendSV_Handler  port.o
     0x08002df4   0x08002df4   0x0000000c   PAD
-    0x08002e00   0x08002e00   0x00000024   Code   RO         1813    .text.SVC_Handler   port.o
-    0x08002e24   0x08002e24   0x0000000e   Code   RO         1609    .text.SVC_Setup     cmsis_os2.o
+    0x08002e00   0x08002e00   0x00000024   Code   RO         1912    .text.SVC_Handler   port.o
+    0x08002e24   0x08002e24   0x0000000e   Code   RO         1708    .text.SVC_Setup     cmsis_os2.o
     0x08002e32   0x08002e32   0x00000002   PAD
     0x08002e34   0x08002e34   0x00000010   Code   RO           37    .text.StartDefaultTask  freertos.o
-    0x08002e44   0x08002e44   0x0000001e   Code   RO         1599    .text.SysTick_Handler  cmsis_os2.o
+    0x08002e44   0x08002e44   0x0000001e   Code   RO         1698    .text.SysTick_Handler  cmsis_os2.o
     0x08002e62   0x08002e62   0x00000002   PAD
     0x08002e64   0x08002e64   0x00000012   Code   RO          142    .text.SystemInit    system_stm32f4xx.o
     0x08002e76   0x08002e76   0x00000002   PAD
     0x08002e78   0x08002e78   0x00000010   Code   RO          101    .text.TIM4_IRQHandler  stm32f4xx_it.o
     0x08002e88   0x08002e88   0x00000010   Code   RO          103    .text.TIM8_UP_TIM13_IRQHandler  stm32f4xx_it.o
-    0x08002e98   0x08002e98   0x000001a4   Code   RO          296    .text.TIM_Base_SetConfig  stm32f4xx_hal_tim.o
-    0x0800303c   0x0800303c   0x00000034   Code   RO          482    .text.TIM_ETR_SetConfig  stm32f4xx_hal_tim.o
-    0x08003070   0x08003070   0x0000002a   Code   RO          488    .text.TIM_ITRx_SetConfig  stm32f4xx_hal_tim.o
+    0x08002e98   0x08002e98   0x000001a4   Code   RO          395    .text.TIM_Base_SetConfig  stm32f4xx_hal_tim.o
+    0x0800303c   0x0800303c   0x00000034   Code   RO          581    .text.TIM_ETR_SetConfig  stm32f4xx_hal_tim.o
+    0x08003070   0x08003070   0x0000002a   Code   RO          587    .text.TIM_ITRx_SetConfig  stm32f4xx_hal_tim.o
     0x0800309a   0x0800309a   0x00000002   PAD
-    0x0800309c   0x0800309c   0x00000050   Code   RO          486    .text.TIM_TI1_ConfigInputStage  stm32f4xx_hal_tim.o
-    0x080030ec   0x080030ec   0x00000052   Code   RO          490    .text.TIM_TI2_ConfigInputStage  stm32f4xx_hal_tim.o
+    0x0800309c   0x0800309c   0x00000050   Code   RO          585    .text.TIM_TI1_ConfigInputStage  stm32f4xx_hal_tim.o
+    0x080030ec   0x080030ec   0x00000052   Code   RO          589    .text.TIM_TI2_ConfigInputStage  stm32f4xx_hal_tim.o
     0x0800313e   0x0800313e   0x00000002   PAD
     0x08003140   0x08003140   0x00000004   Code   RO           89    .text.UsageFault_Handler  stm32f4xx_it.o
     0x08003144   0x08003144   0x000000ca   Code   RO           13    .text._Z18SystemClock_Configv  main.o
@@ -5485,146 +5691,146 @@ Memory Map of the image
     0x08003520   0x08003520   0x0000000a   Code   RO          156    .text._ZN9TimeStampC2Ev  bsp_timestamp.o
     0x0800352a   0x0800352a   0x00000002   PAD
     0x0800352c   0x0800352c   0x0000000c   Code   RO          237    .text._ZNK6CANbus12getCANHandleEv  bsp_can.o
-    0x08003538   0x08003538   0x00000030   Code   RO         1019    .text.__NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
-    0x08003568   0x08003568   0x00000010   Code   RO         1011    .text.__NVIC_GetPriorityGrouping  stm32f4xx_hal_cortex.o
-    0x08003578   0x08003578   0x00000042   Code   RO         1013    .text.__NVIC_SetPriority  stm32f4xx_hal_cortex.o
+    0x08003538   0x08003538   0x00000030   Code   RO         1118    .text.__NVIC_EnableIRQ  stm32f4xx_hal_cortex.o
+    0x08003568   0x08003568   0x00000010   Code   RO         1110    .text.__NVIC_GetPriorityGrouping  stm32f4xx_hal_cortex.o
+    0x08003578   0x08003578   0x00000042   Code   RO         1112    .text.__NVIC_SetPriority  stm32f4xx_hal_cortex.o
     0x080035ba   0x080035ba   0x00000002   PAD
-    0x080035bc   0x080035bc   0x00000042   Code   RO         1763    .text.__NVIC_SetPriority  cmsis_os2.o
+    0x080035bc   0x080035bc   0x00000042   Code   RO         1862    .text.__NVIC_SetPriority  cmsis_os2.o
     0x080035fe   0x080035fe   0x00000002   PAD
-    0x08003600   0x08003600   0x0000003c   Code   RO         1007    .text.__NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
+    0x08003600   0x08003600   0x0000003c   Code   RO         1106    .text.__NVIC_SetPriorityGrouping  stm32f4xx_hal_cortex.o
     0x0800363c   0x0800363c   0x0000015e   Code   RO          209    .text.can_global_rx_isr  bsp_can.o
     0x0800379a   0x0800379a   0x00000002   PAD
     0x0800379c   0x0800379c   0x00000034   Code   RO           11    .text.main          main.o
-    0x080037d0   0x080037d0   0x00000034   Code   RO         1667    .text.osDelay       cmsis_os2.o
-    0x08003804   0x08003804   0x00000046   Code   RO         1601    .text.osKernelInitialize  cmsis_os2.o
+    0x080037d0   0x080037d0   0x00000034   Code   RO         1766    .text.osDelay       cmsis_os2.o
+    0x08003804   0x08003804   0x00000046   Code   RO         1700    .text.osKernelInitialize  cmsis_os2.o
     0x0800384a   0x0800384a   0x00000002   PAD
-    0x0800384c   0x0800384c   0x00000052   Code   RO         1607    .text.osKernelStart  cmsis_os2.o
+    0x0800384c   0x0800384c   0x00000052   Code   RO         1706    .text.osKernelStart  cmsis_os2.o
     0x0800389e   0x0800389e   0x00000002   PAD
-    0x080038a0   0x080038a0   0x0000015a   Code   RO         1631    .text.osThreadNew   cmsis_os2.o
+    0x080038a0   0x080038a0   0x0000015a   Code   RO         1730    .text.osThreadNew   cmsis_os2.o
     0x080039fa   0x080039fa   0x00000002   PAD
-    0x080039fc   0x080039fc   0x000000d4   Code   RO         1393    .text.prvAddCurrentTaskToDelayedList  tasks.o
-    0x08003ad0   0x08003ad0   0x00000122   Code   RO         1379    .text.prvAddNewTaskToReadyList  tasks.o
+    0x080039fc   0x080039fc   0x000000d4   Code   RO         1492    .text.prvAddCurrentTaskToDelayedList  tasks.o
+    0x08003ad0   0x08003ad0   0x00000122   Code   RO         1478    .text.prvAddNewTaskToReadyList  tasks.o
     0x08003bf2   0x08003bf2   0x00000002   PAD
-    0x08003bf4   0x08003bf4   0x000000a2   Code   RO         1530    .text.prvCheckForValidListAndQueue  timers.o
+    0x08003bf4   0x08003bf4   0x000000a2   Code   RO         1629    .text.prvCheckForValidListAndQueue  timers.o
     0x08003c96   0x08003c96   0x00000002   PAD
-    0x08003c98   0x08003c98   0x0000005a   Code   RO         1497    .text.prvCheckTasksWaitingTermination  tasks.o
+    0x08003c98   0x08003c98   0x0000005a   Code   RO         1596    .text.prvCheckTasksWaitingTermination  tasks.o
     0x08003cf2   0x08003cf2   0x00000002   PAD
-    0x08003cf4   0x08003cf4   0x00000042   Code   RO         1272    .text.prvCopyDataFromQueue  queue.o
+    0x08003cf4   0x08003cf4   0x00000042   Code   RO         1371    .text.prvCopyDataFromQueue  queue.o
     0x08003d36   0x08003d36   0x00000002   PAD
-    0x08003d38   0x08003d38   0x000000cc   Code   RO         1260    .text.prvCopyDataToQueue  queue.o
-    0x08003e04   0x08003e04   0x0000005e   Code   RO         1385    .text.prvDeleteTCB  tasks.o
+    0x08003d38   0x08003d38   0x000000cc   Code   RO         1359    .text.prvCopyDataToQueue  queue.o
+    0x08003e04   0x08003e04   0x0000005e   Code   RO         1484    .text.prvDeleteTCB  tasks.o
     0x08003e62   0x08003e62   0x00000002   PAD
-    0x08003e64   0x08003e64   0x00000040   Code   RO         1568    .text.prvGetNextExpireTime  timers.o
-    0x08003ea4   0x08003ea4   0x000000bc   Code   RO         1780    .text.prvHeapInit   heap_4.o
-    0x08003f60   0x08003f60   0x00000038   Code   RO         1419    .text.prvIdleTask   tasks.o
-    0x08003f98   0x08003f98   0x00000048   Code   RO         1234    .text.prvInitialiseNewQueue  queue.o
-    0x08003fe0   0x08003fe0   0x00000122   Code   RO         1377    .text.prvInitialiseNewTask  tasks.o
+    0x08003e64   0x08003e64   0x00000040   Code   RO         1667    .text.prvGetNextExpireTime  timers.o
+    0x08003ea4   0x08003ea4   0x000000bc   Code   RO         1879    .text.prvHeapInit   heap_4.o
+    0x08003f60   0x08003f60   0x00000038   Code   RO         1518    .text.prvIdleTask   tasks.o
+    0x08003f98   0x08003f98   0x00000048   Code   RO         1333    .text.prvInitialiseNewQueue  queue.o
+    0x08003fe0   0x08003fe0   0x00000122   Code   RO         1476    .text.prvInitialiseNewTask  tasks.o
     0x08004102   0x08004102   0x00000002   PAD
-    0x08004104   0x08004104   0x0000008e   Code   RO         1495    .text.prvInitialiseTaskLists  tasks.o
+    0x08004104   0x08004104   0x0000008e   Code   RO         1594    .text.prvInitialiseTaskLists  tasks.o
     0x08004192   0x08004192   0x00000002   PAD
-    0x08004194   0x08004194   0x000000c6   Code   RO         1782    .text.prvInsertBlockIntoFreeList  heap_4.o
+    0x08004194   0x08004194   0x000000c6   Code   RO         1881    .text.prvInsertBlockIntoFreeList  heap_4.o
     0x0800425a   0x0800425a   0x00000002   PAD
-    0x0800425c   0x0800425c   0x00000086   Code   RO         1580    .text.prvInsertTimerInActiveList  timers.o
+    0x0800425c   0x0800425c   0x00000086   Code   RO         1679    .text.prvInsertTimerInActiveList  timers.o
     0x080042e2   0x080042e2   0x00000002   PAD
-    0x080042e4   0x080042e4   0x00000028   Code   RO         1274    .text.prvIsQueueEmpty  queue.o
-    0x0800430c   0x0800430c   0x0000002e   Code   RO         1262    .text.prvIsQueueFull  queue.o
+    0x080042e4   0x080042e4   0x00000028   Code   RO         1373    .text.prvIsQueueEmpty  queue.o
+    0x0800430c   0x0800430c   0x0000002e   Code   RO         1361    .text.prvIsQueueFull  queue.o
     0x0800433a   0x0800433a   0x00000002   PAD
-    0x0800433c   0x0800433c   0x00000028   Code   RO         1821    .text.prvPortStartFirstTask  port.o
-    0x08004364   0x08004364   0x0000008e   Code   RO         1576    .text.prvProcessExpiredTimer  timers.o
+    0x0800433c   0x0800433c   0x00000028   Code   RO         1920    .text.prvPortStartFirstTask  port.o
+    0x08004364   0x08004364   0x0000008e   Code   RO         1675    .text.prvProcessExpiredTimer  timers.o
     0x080043f2   0x080043f2   0x00000002   PAD
-    0x080043f4   0x080043f4   0x00000192   Code   RO         1572    .text.prvProcessReceivedCommands  timers.o
+    0x080043f4   0x080043f4   0x00000192   Code   RO         1671    .text.prvProcessReceivedCommands  timers.o
     0x08004586   0x08004586   0x00000002   PAD
-    0x08004588   0x08004588   0x0000009a   Code   RO         1570    .text.prvProcessTimerOrBlockTask  timers.o
+    0x08004588   0x08004588   0x0000009a   Code   RO         1669    .text.prvProcessTimerOrBlockTask  timers.o
     0x08004622   0x08004622   0x00000002   PAD
-    0x08004624   0x08004624   0x00000046   Code   RO         1387    .text.prvResetNextTaskUnblockTime  tasks.o
+    0x08004624   0x08004624   0x00000046   Code   RO         1486    .text.prvResetNextTaskUnblockTime  tasks.o
     0x0800466a   0x0800466a   0x00000002   PAD
-    0x0800466c   0x0800466c   0x00000044   Code   RO         1574    .text.prvSampleTimeNow  timers.o
-    0x080046b0   0x080046b0   0x000000d4   Code   RO         1578    .text.prvSwitchTimerLists  timers.o
-    0x08004784   0x08004784   0x0000004c   Code   RO         1811    .text.prvTaskExitError  port.o
-    0x080047d0   0x080047d0   0x0000001e   Code   RO         1532    .text.prvTimerTask  timers.o
+    0x0800466c   0x0800466c   0x00000044   Code   RO         1673    .text.prvSampleTimeNow  timers.o
+    0x080046b0   0x080046b0   0x000000d4   Code   RO         1677    .text.prvSwitchTimerLists  timers.o
+    0x08004784   0x08004784   0x0000004c   Code   RO         1910    .text.prvTaskExitError  port.o
+    0x080047d0   0x080047d0   0x0000001e   Code   RO         1631    .text.prvTimerTask  timers.o
     0x080047ee   0x080047ee   0x00000002   PAD
-    0x080047f0   0x080047f0   0x000000ae   Code   RO         1264    .text.prvUnlockQueue  queue.o
+    0x080047f0   0x080047f0   0x000000ae   Code   RO         1363    .text.prvUnlockQueue  queue.o
     0x0800489e   0x0800489e   0x00000002   PAD
-    0x080048a0   0x080048a0   0x000001ec   Code   RO         1778    .text.pvPortMalloc  heap_4.o
-    0x08004a8c   0x08004a8c   0x0000005e   Code   RO         1809    .text.pxPortInitialiseStack  port.o
-    0x08004aea   0x08004aea   0x0000002c   Code   RO         1923    .text.unlikely.__cxa_guard_acquire  libcppabi_w.l(cxa_guard.cpp.o)
-    0x08004b16   0x08004b16   0x00000008   Code   RO         1925    .text.unlikely.__cxa_guard_release  libcppabi_w.l(cxa_guard.cpp.o)
-    0x08004b1e   0x08004b1e   0x00000004   Code   RO         2019    .text.unlikely.abort_message  libcppabi_w.l(abort_message.cpp.o)
+    0x080048a0   0x080048a0   0x000001ec   Code   RO         1877    .text.pvPortMalloc  heap_4.o
+    0x08004a8c   0x08004a8c   0x0000005e   Code   RO         1908    .text.pxPortInitialiseStack  port.o
+    0x08004aea   0x08004aea   0x0000002c   Code   RO         2022    .text.unlikely.__cxa_guard_acquire  libcppabi_w.l(cxa_guard.cpp.o)
+    0x08004b16   0x08004b16   0x00000008   Code   RO         2024    .text.unlikely.__cxa_guard_release  libcppabi_w.l(cxa_guard.cpp.o)
+    0x08004b1e   0x08004b1e   0x00000004   Code   RO         2134    .text.unlikely.abort_message  libcppabi_w.l(abort_message.cpp.o)
     0x08004b22   0x08004b22   0x00000002   PAD
-    0x08004b24   0x08004b24   0x00000048   Code   RO         1221    .text.uxListRemove  list.o
-    0x08004b6c   0x08004b6c   0x0000002a   Code   RO         1759    .text.vApplicationGetIdleTaskMemory  cmsis_os2.o
+    0x08004b24   0x08004b24   0x00000048   Code   RO         1320    .text.uxListRemove  list.o
+    0x08004b6c   0x08004b6c   0x0000002a   Code   RO         1858    .text.vApplicationGetIdleTaskMemory  cmsis_os2.o
     0x08004b96   0x08004b96   0x00000002   PAD
-    0x08004b98   0x08004b98   0x0000002c   Code   RO         1761    .text.vApplicationGetTimerTaskMemory  cmsis_os2.o
-    0x08004bc4   0x08004bc4   0x0000002e   Code   RO         1213    .text.vListInitialise  list.o
+    0x08004b98   0x08004b98   0x0000002c   Code   RO         1860    .text.vApplicationGetTimerTaskMemory  cmsis_os2.o
+    0x08004bc4   0x08004bc4   0x0000002e   Code   RO         1312    .text.vListInitialise  list.o
     0x08004bf2   0x08004bf2   0x00000002   PAD
-    0x08004bf4   0x08004bf4   0x0000000e   Code   RO         1215    .text.vListInitialiseItem  list.o
+    0x08004bf4   0x08004bf4   0x0000000e   Code   RO         1314    .text.vListInitialiseItem  list.o
     0x08004c02   0x08004c02   0x00000002   PAD
-    0x08004c04   0x08004c04   0x0000006a   Code   RO         1219    .text.vListInsert   list.o
+    0x08004c04   0x08004c04   0x0000006a   Code   RO         1318    .text.vListInsert   list.o
     0x08004c6e   0x08004c6e   0x00000002   PAD
-    0x08004c70   0x08004c70   0x0000003a   Code   RO         1217    .text.vListInsertEnd  list.o
+    0x08004c70   0x08004c70   0x0000003a   Code   RO         1316    .text.vListInsertEnd  list.o
     0x08004caa   0x08004caa   0x00000002   PAD
-    0x08004cac   0x08004cac   0x00000014   Code   RO         1819    .text.vPortEnableVFP  port.o
-    0x08004cc0   0x08004cc0   0x00000056   Code   RO         1825    .text.vPortEnterCritical  port.o
+    0x08004cac   0x08004cac   0x00000014   Code   RO         1918    .text.vPortEnableVFP  port.o
+    0x08004cc0   0x08004cc0   0x00000056   Code   RO         1924    .text.vPortEnterCritical  port.o
     0x08004d16   0x08004d16   0x00000002   PAD
-    0x08004d18   0x08004d18   0x0000004a   Code   RO         1827    .text.vPortExitCritical  port.o
+    0x08004d18   0x08004d18   0x0000004a   Code   RO         1926    .text.vPortExitCritical  port.o
     0x08004d62   0x08004d62   0x00000002   PAD
-    0x08004d64   0x08004d64   0x000000ce   Code   RO         1784    .text.vPortFree     heap_4.o
+    0x08004d64   0x08004d64   0x000000ce   Code   RO         1883    .text.vPortFree     heap_4.o
     0x08004e32   0x08004e32   0x00000002   PAD
-    0x08004e34   0x08004e34   0x00000044   Code   RO         1817    .text.vPortSetupTimerInterrupt  port.o
-    0x08004e78   0x08004e78   0x00000084   Code   RO         1833    .text.vPortValidateInterruptPriority  port.o
-    0x08004efc   0x08004efc   0x00000052   Code   RO         1304    .text.vQueueAddToRegistry  queue.o
+    0x08004e34   0x08004e34   0x00000044   Code   RO         1916    .text.vPortSetupTimerInterrupt  port.o
+    0x08004e78   0x08004e78   0x00000084   Code   RO         1932    .text.vPortValidateInterruptPriority  port.o
+    0x08004efc   0x08004efc   0x00000052   Code   RO         1403    .text.vQueueAddToRegistry  queue.o
     0x08004f4e   0x08004f4e   0x00000002   PAD
-    0x08004f50   0x08004f50   0x00000064   Code   RO         1308    .text.vQueueWaitForMessageRestricted  queue.o
-    0x08004fb4   0x08004fb4   0x0000006e   Code   RO         1397    .text.vTaskDelay    tasks.o
+    0x08004f50   0x08004f50   0x00000064   Code   RO         1407    .text.vQueueWaitForMessageRestricted  queue.o
+    0x08004fb4   0x08004fb4   0x0000006e   Code   RO         1496    .text.vTaskDelay    tasks.o
     0x08005022   0x08005022   0x00000002   PAD
-    0x08005024   0x08005024   0x00000024   Code   RO         1451    .text.vTaskInternalSetTimeOutState  tasks.o
-    0x08005048   0x08005048   0x0000000e   Code   RO         1455    .text.vTaskMissedYield  tasks.o
+    0x08005024   0x08005024   0x00000024   Code   RO         1550    .text.vTaskInternalSetTimeOutState  tasks.o
+    0x08005048   0x08005048   0x0000000e   Code   RO         1554    .text.vTaskMissedYield  tasks.o
     0x08005056   0x08005056   0x00000002   PAD
-    0x08005058   0x08005058   0x00000042   Code   RO         1439    .text.vTaskPlaceOnEventList  tasks.o
+    0x08005058   0x08005058   0x00000042   Code   RO         1538    .text.vTaskPlaceOnEventList  tasks.o
     0x0800509a   0x0800509a   0x00000002   PAD
-    0x0800509c   0x0800509c   0x00000052   Code   RO         1443    .text.vTaskPlaceOnEventListRestricted  tasks.o
+    0x0800509c   0x0800509c   0x00000052   Code   RO         1542    .text.vTaskPlaceOnEventListRestricted  tasks.o
     0x080050ee   0x080050ee   0x00000002   PAD
-    0x080050f0   0x080050f0   0x000000e0   Code   RO         1417    .text.vTaskStartScheduler  tasks.o
-    0x080051d0   0x080051d0   0x00000010   Code   RO         1391    .text.vTaskSuspendAll  tasks.o
-    0x080051e0   0x080051e0   0x000000c6   Code   RO         1409    .text.vTaskSwitchContext  tasks.o
+    0x080050f0   0x080050f0   0x000000e0   Code   RO         1516    .text.vTaskStartScheduler  tasks.o
+    0x080051d0   0x080051d0   0x00000010   Code   RO         1490    .text.vTaskSuspendAll  tasks.o
+    0x080051e0   0x080051e0   0x000000c6   Code   RO         1508    .text.vTaskSwitchContext  tasks.o
     0x080052a6   0x080052a6   0x00000002   PAD
-    0x080052a8   0x080052a8   0x00000156   Code   RO         1815    .text.xPortStartScheduler  port.o
+    0x080052a8   0x080052a8   0x00000156   Code   RO         1914    .text.xPortStartScheduler  port.o
     0x080053fe   0x080053fe   0x00000002   PAD
-    0x08005400   0x08005400   0x0000003c   Code   RO         1831    .text.xPortSysTickHandler  port.o
-    0x0800543c   0x0800543c   0x0000010e   Code   RO         1232    .text.xQueueGenericCreateStatic  queue.o
+    0x08005400   0x08005400   0x0000003c   Code   RO         1930    .text.xPortSysTickHandler  port.o
+    0x0800543c   0x0800543c   0x0000010e   Code   RO         1331    .text.xQueueGenericCreateStatic  queue.o
     0x0800554a   0x0800554a   0x00000002   PAD
-    0x0800554c   0x0800554c   0x000000ba   Code   RO         1230    .text.xQueueGenericReset  queue.o
+    0x0800554c   0x0800554c   0x000000ba   Code   RO         1329    .text.xQueueGenericReset  queue.o
     0x08005606   0x08005606   0x00000002   PAD
-    0x08005608   0x08005608   0x0000022c   Code   RO         1250    .text.xQueueGenericSend  queue.o
-    0x08005834   0x08005834   0x0000014c   Code   RO         1266    .text.xQueueGenericSendFromISR  queue.o
-    0x08005980   0x08005980   0x00000124   Code   RO         1268    .text.xQueueGiveFromISR  queue.o
-    0x08005aa4   0x08005aa4   0x000001dc   Code   RO         1270    .text.xQueueReceive  queue.o
-    0x08005c80   0x08005c80   0x000000cc   Code   RO         1453    .text.xTaskCheckForTimeOut  tasks.o
-    0x08005d4c   0x08005d4c   0x0000009e   Code   RO         1381    .text.xTaskCreate   tasks.o
+    0x08005608   0x08005608   0x0000022c   Code   RO         1349    .text.xQueueGenericSend  queue.o
+    0x08005834   0x08005834   0x0000014c   Code   RO         1365    .text.xQueueGenericSendFromISR  queue.o
+    0x08005980   0x08005980   0x00000124   Code   RO         1367    .text.xQueueGiveFromISR  queue.o
+    0x08005aa4   0x08005aa4   0x000001dc   Code   RO         1369    .text.xQueueReceive  queue.o
+    0x08005c80   0x08005c80   0x000000cc   Code   RO         1552    .text.xTaskCheckForTimeOut  tasks.o
+    0x08005d4c   0x08005d4c   0x0000009e   Code   RO         1480    .text.xTaskCreate   tasks.o
     0x08005dea   0x08005dea   0x00000002   PAD
-    0x08005dec   0x08005dec   0x000000ce   Code   RO         1375    .text.xTaskCreateStatic  tasks.o
+    0x08005dec   0x08005dec   0x000000ce   Code   RO         1474    .text.xTaskCreateStatic  tasks.o
     0x08005eba   0x08005eba   0x00000002   PAD
-    0x08005ebc   0x08005ebc   0x00000038   Code   RO         1469    .text.xTaskGetSchedulerState  tasks.o
-    0x08005ef4   0x08005ef4   0x00000014   Code   RO         1425    .text.xTaskGetTickCount  tasks.o
-    0x08005f08   0x08005f08   0x000001c4   Code   RO         1423    .text.xTaskIncrementTick  tasks.o
-    0x080060cc   0x080060cc   0x000000ec   Code   RO         1473    .text.xTaskPriorityDisinherit  tasks.o
-    0x080061b8   0x080061b8   0x000000ce   Code   RO         1445    .text.xTaskRemoveFromEventList  tasks.o
+    0x08005ebc   0x08005ebc   0x00000038   Code   RO         1568    .text.xTaskGetSchedulerState  tasks.o
+    0x08005ef4   0x08005ef4   0x00000014   Code   RO         1524    .text.xTaskGetTickCount  tasks.o
+    0x08005f08   0x08005f08   0x000001c4   Code   RO         1522    .text.xTaskIncrementTick  tasks.o
+    0x080060cc   0x080060cc   0x000000ec   Code   RO         1572    .text.xTaskPriorityDisinherit  tasks.o
+    0x080061b8   0x080061b8   0x000000ce   Code   RO         1544    .text.xTaskRemoveFromEventList  tasks.o
     0x08006286   0x08006286   0x00000002   PAD
-    0x08006288   0x08006288   0x00000186   Code   RO         1395    .text.xTaskResumeAll  tasks.o
+    0x08006288   0x08006288   0x00000186   Code   RO         1494    .text.xTaskResumeAll  tasks.o
     0x0800640e   0x0800640e   0x00000002   PAD
-    0x08006410   0x08006410   0x00000094   Code   RO         1528    .text.xTimerCreateTimerTask  timers.o
-    0x080064a4   0x080064a4   0x000000b0   Code   RO         1540    .text.xTimerGenericCommand  timers.o
-    0x08006554   0x08006554   0x0000001a   Code   RO         2228    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x08006410   0x08006410   0x00000094   Code   RO         1627    .text.xTimerCreateTimerTask  timers.o
+    0x080064a4   0x080064a4   0x000000b0   Code   RO         1639    .text.xTimerGenericCommand  timers.o
+    0x08006554   0x08006554   0x0000001a   Code   RO         2362    x$fpl$fpinit        fz_wm.l(fpinit.o)
     0x0800656e   0x0800656e   0x00000010   Data   RO          147    .rodata.AHBPrescTable  system_stm32f4xx.o
     0x0800657e   0x0800657e   0x00000008   Data   RO          148    .rodata.APBPrescTable  system_stm32f4xx.o
     0x08006586   0x08006586   0x00000002   PAD
     0x08006588   0x08006588   0x00000024   Data   RO           40    .rodata.defaultTask_attributes  freertos.o
     0x080065ac   0x080065ac   0x0000000c   Data   RO           39    .rodata.str1.1      freertos.o
-    0x080065b8   0x080065b8   0x00000005   Data   RO         1513    .rodata.str1.1      tasks.o
-    0x080065bd   0x080065bd   0x0000000d   Data   RO         1583    .rodata.str1.1      timers.o
-    0x080065ca   0x080065ca   0x00000093   Data   RO         1929    .rodata.str1.1      libcppabi_w.l(cxa_guard.cpp.o)
+    0x080065b8   0x080065b8   0x00000005   Data   RO         1612    .rodata.str1.1      tasks.o
+    0x080065bd   0x080065bd   0x0000000d   Data   RO         1682    .rodata.str1.1      timers.o
+    0x080065ca   0x080065ca   0x00000093   Data   RO         2028    .rodata.str1.1      libcppabi_w.l(cxa_guard.cpp.o)
     0x0800665d   0x0800665d   0x00000003   PAD
-    0x08006660   0x08006660   0x00000020   Data   RO         2528    Region$$Table       anon$$obj.o
+    0x08006660   0x08006660   0x00000020   Data   RO         2657    Region$$Table       anon$$obj.o
 
 
     Execution Region RW_IRAM2 (Exec base: 0x10000000, Load base: 0x08006690, Size: 0x00000000, Max: 0x00010000, ABSOLUTE)
@@ -5637,13 +5843,13 @@ Memory Map of the image
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x20000000   0x08006680   0x00000004   Data   RW          146    .data.SystemCoreClock  system_stm32f4xx.o
-    0x20000004   0x08006684   0x00000001   Data   RW         1141    .data.uwTickFreq    stm32f4xx_hal.o
+    0x20000004   0x08006684   0x00000001   Data   RW         1240    .data.uwTickFreq    stm32f4xx_hal.o
     0x20000005   0x08006685   0x00000003   PAD
-    0x20000008   0x08006688   0x00000004   Data   RW         1140    .data.uwTickPrio    stm32f4xx_hal.o
-    0x2000000c   0x0800668c   0x00000004   Data   RW         1837    .data.uxCriticalNesting  port.o
-    0x20000010        -       0x00000060   Zero   RW         2167    .bss                c_w.l(libspace.o)
+    0x20000008   0x08006688   0x00000004   Data   RW         1239    .data.uwTickPrio    stm32f4xx_hal.o
+    0x2000000c   0x0800668c   0x00000004   Data   RW         1936    .data.uxCriticalNesting  port.o
+    0x20000010        -       0x00000060   Zero   RW         2301    .bss                c_w.l(libspace.o)
     0x20000070        -       0x00000004   Zero   RW           59    .bss.HAL_RCC_CAN1_CLK_ENABLED  can.o
-    0x20000074        -       0x00000004   Zero   RW         1765    .bss.KernelState    cmsis_os2.o
+    0x20000074        -       0x00000004   Zero   RW         1864    .bss.KernelState    cmsis_os2.o
     0x20000078        -       0x00000004   Zero   RW          173    .bss._ZGVZN9TimeStamp11getInstanceEvE8instance  bsp_timestamp.o
     0x2000007c        -       0x00000008   Zero   RW          220    .bss._ZL13g_can_bus_map  bsp_can.o
     0x20000084   0x08006690   0x00000004   PAD
@@ -5657,53 +5863,53 @@ Memory Map of the image
     0x200001cc        -       0x00000028   Zero   RW           58    .bss.hcan2          can.o
     0x200001f4        -       0x00000048   Zero   RW           73    .bss.htim4          tim.o
     0x2000023c        -       0x00000048   Zero   RW          134    .bss.htim8          stm32f4xx_hal_timebase_tim.o
-    0x20000284        -       0x000000a0   Zero   RW         1591    .bss.prvCheckForValidListAndQueue.ucStaticTimerQueueStorage  timers.o
-    0x20000324        -       0x00000050   Zero   RW         1590    .bss.prvCheckForValidListAndQueue.xStaticTimerQueue  timers.o
-    0x20000374        -       0x00000004   Zero   RW         1587    .bss.prvSampleTimeNow.xLastTime  timers.o
-    0x20000378        -       0x00000004   Zero   RW         1499    .bss.pxCurrentTCB   tasks.o
-    0x2000037c        -       0x00000004   Zero   RW         1585    .bss.pxCurrentTimerList  timers.o
-    0x20000380        -       0x00000004   Zero   RW         1507    .bss.pxDelayedTaskList  tasks.o
-    0x20000384        -       0x00000004   Zero   RW         1794    .bss.pxEnd          heap_4.o
-    0x20000388        -       0x00000004   Zero   RW         1508    .bss.pxOverflowDelayedTaskList  tasks.o
-    0x2000038c        -       0x00000004   Zero   RW         1586    .bss.pxOverflowTimerList  timers.o
-    0x20000390        -       0x00000460   Zero   RW         1510    .bss.pxReadyTasksLists  tasks.o
-    0x200007f0        -       0x00003c00   Zero   RW         1801    .bss.ucHeap         heap_4.o
-    0x200043f0        -       0x00000001   Zero   RW         1835    .bss.ucMaxSysCallPriority  port.o
+    0x20000284        -       0x000000a0   Zero   RW         1690    .bss.prvCheckForValidListAndQueue.ucStaticTimerQueueStorage  timers.o
+    0x20000324        -       0x00000050   Zero   RW         1689    .bss.prvCheckForValidListAndQueue.xStaticTimerQueue  timers.o
+    0x20000374        -       0x00000004   Zero   RW         1686    .bss.prvSampleTimeNow.xLastTime  timers.o
+    0x20000378        -       0x00000004   Zero   RW         1598    .bss.pxCurrentTCB   tasks.o
+    0x2000037c        -       0x00000004   Zero   RW         1684    .bss.pxCurrentTimerList  timers.o
+    0x20000380        -       0x00000004   Zero   RW         1606    .bss.pxDelayedTaskList  tasks.o
+    0x20000384        -       0x00000004   Zero   RW         1893    .bss.pxEnd          heap_4.o
+    0x20000388        -       0x00000004   Zero   RW         1607    .bss.pxOverflowDelayedTaskList  tasks.o
+    0x2000038c        -       0x00000004   Zero   RW         1685    .bss.pxOverflowTimerList  timers.o
+    0x20000390        -       0x00000460   Zero   RW         1609    .bss.pxReadyTasksLists  tasks.o
+    0x200007f0        -       0x00003c00   Zero   RW         1900    .bss.ucHeap         heap_4.o
+    0x200043f0        -       0x00000001   Zero   RW         1934    .bss.ucMaxSysCallPriority  port.o
     0x200043f1   0x08006690   0x00000003   PAD
-    0x200043f4        -       0x00000004   Zero   RW         1836    .bss.ulMaxPRIGROUPValue  port.o
-    0x200043f8        -       0x00000004   Zero   RW         1142    .bss.uwTick         stm32f4xx_hal.o
-    0x200043fc        -       0x00000004   Zero   RW         1503    .bss.uxCurrentNumberOfTasks  tasks.o
-    0x20004400        -       0x00000004   Zero   RW         1502    .bss.uxDeletedTasksWaitingCleanUp  tasks.o
-    0x20004404        -       0x00000004   Zero   RW         1505    .bss.uxSchedulerSuspended  tasks.o
-    0x20004408        -       0x00000004   Zero   RW         1500    .bss.uxTaskNumber   tasks.o
-    0x2000440c        -       0x00000004   Zero   RW         1511    .bss.uxTopReadyPriority  tasks.o
-    0x20004410        -       0x00000200   Zero   RW         1768    .bss.vApplicationGetIdleTaskMemory.Idle_Stack  cmsis_os2.o
-    0x20004610        -       0x0000005c   Zero   RW         1767    .bss.vApplicationGetIdleTaskMemory.Idle_TCB  cmsis_os2.o
-    0x2000466c        -       0x00000400   Zero   RW         1770    .bss.vApplicationGetTimerTaskMemory.Timer_Stack  cmsis_os2.o
-    0x20004a6c        -       0x0000005c   Zero   RW         1769    .bss.vApplicationGetTimerTaskMemory.Timer_TCB  cmsis_os2.o
-    0x20004ac8        -       0x00000014   Zero   RW         1588    .bss.xActiveTimerList1  timers.o
-    0x20004adc        -       0x00000014   Zero   RW         1589    .bss.xActiveTimerList2  timers.o
-    0x20004af0        -       0x00000004   Zero   RW         1795    .bss.xBlockAllocatedBit  heap_4.o
-    0x20004af4        -       0x00000014   Zero   RW         1519    .bss.xDelayedTaskList1  tasks.o
-    0x20004b08        -       0x00000014   Zero   RW         1520    .bss.xDelayedTaskList2  tasks.o
-    0x20004b1c        -       0x00000004   Zero   RW         1796    .bss.xFreeBytesRemaining  heap_4.o
-    0x20004b20        -       0x00000004   Zero   RW         1514    .bss.xIdleTaskHandle  tasks.o
-    0x20004b24        -       0x00000004   Zero   RW         1798    .bss.xMinimumEverFreeBytesRemaining  heap_4.o
-    0x20004b28        -       0x00000004   Zero   RW         1515    .bss.xNextTaskUnblockTime  tasks.o
-    0x20004b2c        -       0x00000004   Zero   RW         1518    .bss.xNumOfOverflows  tasks.o
-    0x20004b30        -       0x00000004   Zero   RW         1799    .bss.xNumberOfSuccessfulAllocations  heap_4.o
-    0x20004b34        -       0x00000004   Zero   RW         1800    .bss.xNumberOfSuccessfulFrees  heap_4.o
-    0x20004b38        -       0x00000004   Zero   RW         1517    .bss.xPendedTicks   tasks.o
-    0x20004b3c        -       0x00000014   Zero   RW         1512    .bss.xPendingReadyList  tasks.o
-    0x20004b50        -       0x00000040   Zero   RW         1310    .bss.xQueueRegistry  queue.o
-    0x20004b90        -       0x00000004   Zero   RW         1504    .bss.xSchedulerRunning  tasks.o
-    0x20004b94        -       0x00000008   Zero   RW         1797    .bss.xStart         heap_4.o
-    0x20004b9c        -       0x00000014   Zero   RW         1509    .bss.xSuspendedTaskList  tasks.o
-    0x20004bb0        -       0x00000014   Zero   RW         1501    .bss.xTasksWaitingTermination  tasks.o
-    0x20004bc4        -       0x00000004   Zero   RW         1506    .bss.xTickCount     tasks.o
-    0x20004bc8        -       0x00000004   Zero   RW         1582    .bss.xTimerQueue    timers.o
-    0x20004bcc        -       0x00000004   Zero   RW         1584    .bss.xTimerTaskHandle  timers.o
-    0x20004bd0        -       0x00000004   Zero   RW         1516    .bss.xYieldPending  tasks.o
+    0x200043f4        -       0x00000004   Zero   RW         1935    .bss.ulMaxPRIGROUPValue  port.o
+    0x200043f8        -       0x00000004   Zero   RW         1241    .bss.uwTick         stm32f4xx_hal.o
+    0x200043fc        -       0x00000004   Zero   RW         1602    .bss.uxCurrentNumberOfTasks  tasks.o
+    0x20004400        -       0x00000004   Zero   RW         1601    .bss.uxDeletedTasksWaitingCleanUp  tasks.o
+    0x20004404        -       0x00000004   Zero   RW         1604    .bss.uxSchedulerSuspended  tasks.o
+    0x20004408        -       0x00000004   Zero   RW         1599    .bss.uxTaskNumber   tasks.o
+    0x2000440c        -       0x00000004   Zero   RW         1610    .bss.uxTopReadyPriority  tasks.o
+    0x20004410        -       0x00000200   Zero   RW         1867    .bss.vApplicationGetIdleTaskMemory.Idle_Stack  cmsis_os2.o
+    0x20004610        -       0x0000005c   Zero   RW         1866    .bss.vApplicationGetIdleTaskMemory.Idle_TCB  cmsis_os2.o
+    0x2000466c        -       0x00000400   Zero   RW         1869    .bss.vApplicationGetTimerTaskMemory.Timer_Stack  cmsis_os2.o
+    0x20004a6c        -       0x0000005c   Zero   RW         1868    .bss.vApplicationGetTimerTaskMemory.Timer_TCB  cmsis_os2.o
+    0x20004ac8        -       0x00000014   Zero   RW         1687    .bss.xActiveTimerList1  timers.o
+    0x20004adc        -       0x00000014   Zero   RW         1688    .bss.xActiveTimerList2  timers.o
+    0x20004af0        -       0x00000004   Zero   RW         1894    .bss.xBlockAllocatedBit  heap_4.o
+    0x20004af4        -       0x00000014   Zero   RW         1618    .bss.xDelayedTaskList1  tasks.o
+    0x20004b08        -       0x00000014   Zero   RW         1619    .bss.xDelayedTaskList2  tasks.o
+    0x20004b1c        -       0x00000004   Zero   RW         1895    .bss.xFreeBytesRemaining  heap_4.o
+    0x20004b20        -       0x00000004   Zero   RW         1613    .bss.xIdleTaskHandle  tasks.o
+    0x20004b24        -       0x00000004   Zero   RW         1897    .bss.xMinimumEverFreeBytesRemaining  heap_4.o
+    0x20004b28        -       0x00000004   Zero   RW         1614    .bss.xNextTaskUnblockTime  tasks.o
+    0x20004b2c        -       0x00000004   Zero   RW         1617    .bss.xNumOfOverflows  tasks.o
+    0x20004b30        -       0x00000004   Zero   RW         1898    .bss.xNumberOfSuccessfulAllocations  heap_4.o
+    0x20004b34        -       0x00000004   Zero   RW         1899    .bss.xNumberOfSuccessfulFrees  heap_4.o
+    0x20004b38        -       0x00000004   Zero   RW         1616    .bss.xPendedTicks   tasks.o
+    0x20004b3c        -       0x00000014   Zero   RW         1611    .bss.xPendingReadyList  tasks.o
+    0x20004b50        -       0x00000040   Zero   RW         1409    .bss.xQueueRegistry  queue.o
+    0x20004b90        -       0x00000004   Zero   RW         1603    .bss.xSchedulerRunning  tasks.o
+    0x20004b94        -       0x00000008   Zero   RW         1896    .bss.xStart         heap_4.o
+    0x20004b9c        -       0x00000014   Zero   RW         1608    .bss.xSuspendedTaskList  tasks.o
+    0x20004bb0        -       0x00000014   Zero   RW         1600    .bss.xTasksWaitingTermination  tasks.o
+    0x20004bc4        -       0x00000004   Zero   RW         1605    .bss.xTickCount     tasks.o
+    0x20004bc8        -       0x00000004   Zero   RW         1681    .bss.xTimerQueue    timers.o
+    0x20004bcc        -       0x00000004   Zero   RW         1683    .bss.xTimerTaskHandle  timers.o
+    0x20004bd0        -       0x00000004   Zero   RW         1615    .bss.xYieldPending  tasks.o
     0x20004bd4   0x08006690   0x00000004   PAD
     0x20004bd8        -       0x00000200   Zero   RW            2    HEAP                startup_stm32f427xx.o
     0x20004dd8        -       0x00000400   Zero   RW            1    STACK               startup_stm32f427xx.o
