@@ -23,7 +23,8 @@ extern "C" {
 #ifdef __cplusplus
 
 #include "BSP_TimeStamp.h"
-
+#include "BSP_CAN.h"
+#include "Motor_DM.h"
 
 
 /*==============Controller===============*/

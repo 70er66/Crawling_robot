@@ -51,6 +51,7 @@ typedef enum{
 	MOTOR_POSVEL_MODE,		//位置速度模式
 	MOTOR_VEL_MODE,        //速度模式
 	MOTOR_DISABLE_MODE,		//电机失能
+	MOTOR_FORCEPOS_MODE,	//力位混控
 	MOTOR_ENABLE_MODE,     //电机使能
 	MOTOR_SETZERO_MODE,   //设置电机零点
 	MOTOR_CLEARERR_MODE,	//清除电机错误
@@ -81,10 +82,12 @@ public:
 	void setTargetTotalAngle(float v_target ,float totalAngle_set); 
     void setTargetRPM(float rpm_set);
 	void setMIT(float pos,float vel,float kp, float kd ,float t_ff);
+	void setFORCEPOS(float pos ,float vel ,float i);
 	void motorEnable(void){dm_mode_=MOTOR_ENABLE_MODE;}
 	void motorDisable(void){dm_mode_=MOTOR_DISABLE_MODE;}
 	void motorSetZero(void){dm_mode_=MOTOR_SETZERO_MODE;}
 	void motorClearErr(void){dm_mode_=MOTOR_CLEARERR_MODE;}
+	
 /*------------------------------------------------------------------------------------*/
 
 	float getCurrentVel(){return v_int;}
@@ -107,8 +110,8 @@ private:
 	uint8_t DM_Id;                              //电机 ID
 	uint8_t Error_num = 0;                          //电机错误码
 	
-	int p_int,v_int,i_int;
-	float angle,speed,tarque;      				//角度、速度、扭矩
+	int p_int,v_int,i_int,T_Mos_int,T_Rotor_int;
+	float angle,speed,tarque,T_mos,T_Rotor;      				//角度、速度、扭矩
 /*------------------------------------------------------------------------------------*/
 
 
@@ -124,6 +127,7 @@ private:
 /*------------------------------------------------------------------------------------*/
 	float P_des=0.0f;                           //目标位置
 	float V_des=0.0f;							//目标速度
+	float I_des=0.0f;                           //目标扭矩（力位混控模式下使用）
 	float Kp=0.0f,Kd=0.0f;						//PD 控制增益
 	float T_ff=0.0f;							//前馈扭矩
 	const float pi=3.1415926;

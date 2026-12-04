@@ -20,18 +20,46 @@ void DM_Motor::updateFeedback(const CanFrame& cf)
             p_int = (can_rx_data[1] << 8) | can_rx_data[2];         // 电机位置数据
             v_int = (can_rx_data[3] << 4) | (can_rx_data[4] >> 4);  // 电机速度数据
             i_int = ((can_rx_data[4] & 0xF) << 8) | can_rx_data[5]; // 电机扭矩数据
-
+			T_Mos_int = (can_rx_data[6]&0x0F);                        //MOS驱动器的温度
+			T_Rotor_int = (can_rx_data[7]&0x0F);
             angle = uint_to_float(p_int, P_MIN, P_MAX, 16); // 转子机械角度
             speed = uint_to_float(v_int, V_MIN, V_MAX, 12); // 实际转子转速
             tarque = uint_to_float(i_int, I_MIN, I_MAX, 12);        // 实际转矩电流
+			T_mos = static_cast<float>(T_Mos_int);
+			T_Rotor=static_cast<float>(T_Rotor_int);
 			break;
 		}
 		case J4340_Type:
 		{
+			DM_Id = (can_rx_data[0]&0x0F);
+			Error_num=((can_rx_data[0]>>4)&0x0F);
+            p_int = (can_rx_data[1] << 8) | can_rx_data[2];         // 电机位置数据
+            v_int = (can_rx_data[3] << 4) | (can_rx_data[4] >> 4);  // 电机速度数据
+            i_int = ((can_rx_data[4] & 0xF) << 8) | can_rx_data[5]; // 电机扭矩数据
+			T_Mos_int = (can_rx_data[6]&0x0F);                        //MOS驱动器的温度
+			T_Rotor_int = (can_rx_data[7]&0x0F);
+            angle = uint_to_float(p_int, P_MIN, P_MAX, 16); // 转子机械角度
+            speed = uint_to_float(v_int, V_MIN, V_MAX, 12); // 实际转子转速
+            tarque = uint_to_float(i_int, I_MIN, I_MAX, 12);        // 实际转矩电流
+			T_mos = static_cast<float>(T_Mos_int);
+			T_Rotor=static_cast<float>(T_Rotor_int);
 			break;
+			
 		}
 		case M3519_Type:
 		{
+			DM_Id = (can_rx_data[0]&0x0F);
+			Error_num=((can_rx_data[0]>>4)&0x0F);
+            p_int = (can_rx_data[1] << 8) | can_rx_data[2];         // 电机位置数据
+            v_int = (can_rx_data[3] << 4) | (can_rx_data[4] >> 4);  // 电机速度数据
+            i_int = ((can_rx_data[4] & 0xF) << 8) | can_rx_data[5]; // 电机扭矩数据
+			T_Mos_int = (can_rx_data[6]&0x0F);                        //MOS驱动器的温度
+			T_Rotor_int = (can_rx_data[7]&0x0F);
+            angle = uint_to_float(p_int, P_MIN, P_MAX, 16); // 转子机械角度
+            speed = uint_to_float(v_int, V_MIN, V_MAX, 12); // 实际转子转速
+            tarque = uint_to_float(i_int, I_MIN, I_MAX, 12);        // 实际转矩电流
+			T_mos = static_cast<float>(T_Mos_int);
+			T_Rotor=static_cast<float>(T_Rotor_int);
 			break;
 		}
 	}
@@ -58,6 +86,16 @@ void DM_Motor::setMIT(float pos,float vel,float kp, float kd ,float t_ff )
 	Kd=kd;
 	T_ff=t_ff;
 	dm_mode_=MOTOR_MIT_MODE;
+}
+
+void DM_Motor::setFORCEPOS(float pos ,float vel ,float i)
+{
+	if(type_==J4310_Type||type_==J4340_Type)
+	{
+		P_des=(pos*pi)/180;
+		V_des=(vel*100*pi)/180;
+		I_des=(i*10000);
+	}
 }
 
 float DM_Motor::getAngle()const 
@@ -98,7 +136,7 @@ std::size_t DM_Motor:: packCommand(CanFrame outFrames[], std::size_t maxFrames)
 		case MOTOR_MIT_MODE:
 		{
 			
-			 if(Error_num==0x01)
+			if(Error_num==0x01)
             {
 				
 				int16_t pos=0,vel=0,kp=0,kd=0,t_ff=0;
@@ -119,12 +157,12 @@ std::size_t DM_Motor:: packCommand(CanFrame outFrames[], std::size_t maxFrames)
 				
             }
 				break;
-           }
+         }
 
 		case MOTOR_POSVEL_MODE:
 		{
 			if(Error_num==0x01)
-                {
+            {
                 uint8_t *vbuf,*pbuf;
                 vbuf=  (uint8_t *)&this->V_des;
                 pbuf = (uint8_t *)&this->P_des;
@@ -146,15 +184,15 @@ std::size_t DM_Motor:: packCommand(CanFrame outFrames[], std::size_t maxFrames)
 		{
 			if(Error_num==0x01)
 			{
-			cf.ID = 0x200|DM_Id;
-			cf.DLC = 8;
-			uint8_t *vbuf;
-			vbuf= (uint8_t*)&this->V_des;
-			
-			for (int i=0;i<4;i++)
-			{
-				cf.data[i]=*(vbuf+i);
-			}
+				cf.ID = 0x200|DM_Id;
+				cf.DLC = 8;
+				uint8_t *vbuf;
+				vbuf= (uint8_t*)&this->V_des;
+				
+				for (int i=0;i<4;i++)
+				{
+					cf.data[i]=*(vbuf+i);
+				}
 			}
 			break;
 		}
@@ -190,11 +228,28 @@ std::size_t DM_Motor:: packCommand(CanFrame outFrames[], std::size_t maxFrames)
 		}
 		case MOTOR_CLEARERR_MODE:
 		{
-				for(int i =0;i<7;i++)
+			for(int i =0;i<7;i++)
 			{
 				cf.data[i]=0xFF;
 			}
 			cf.data[7]=0xFB;
+			break;
+		}
+		case MOTOR_FORCEPOS_MODE:
+		{
+			cf.ID = 0x300|DM_Id;
+			uint8_t* pbuf , *vbuf,*ibuf;
+			pbuf = (uint8_t*)&this->P_des;
+			vbuf = (uint8_t*)&this->V_des;
+			ibuf = (uint8_t*)&this->I_des;
+			for(int i = 0 ; i<4;i++)
+			{
+				cf.data[i]=pbuf[i];
+			}
+			cf.data[4]=vbuf[0];
+			cf.data[5]=vbuf[1];
+			cf.data[6]=ibuf[0];
+			cf.data[7]=ibuf[1];
 			break;
 		}
 		default:

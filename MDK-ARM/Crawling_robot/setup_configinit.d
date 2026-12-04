@@ -38,4 +38,7 @@ crawling_robot/setup_configinit.o: ..\User\Setup\Src\Setup_ConfigInit.cpp \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h \
   ..\LIB\BSP_Driver\Inc\BSP_TimeStamp.h ..\Core\Inc\tim.h \
-  ..\Core\Inc\main.h
+  ..\Core\Inc\main.h ..\LIB\BSP_Driver\Inc\BSP_CAN.h ..\Core\Inc\can.h \
+  ..\LIB\BSP_Driver\Inc\BSP_CanFrame.h ..\LIB\BSP_Driver\Inc\BSP_Rtos.h \
+  ..\LIB\Motor\Inc\Motor_Base.h ..\LIB\Motor\Inc\Motor_DM.h \
+  ..\LIB\APP\Inc\APP_Math.h

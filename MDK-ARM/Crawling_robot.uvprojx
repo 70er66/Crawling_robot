@@ -2395,6 +2395,9 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>User/Control</GroupName>
+        </Group>
+        <Group>
           <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>

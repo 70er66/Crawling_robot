@@ -41,10 +41,16 @@ I (..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.h)(0x68D4D
 I (..\Core\Inc\can.h)(0x6B096268)
 I (..\Core\Inc\tim.h)(0x6B096268)
 I (..\Core\Inc\gpio.h)(0x6B096267)
-I (..\User\Setup\Inc\Setup_ConfigInit.h)(0x6B0975EA)
+I (..\User\Setup\Inc\Setup_ConfigInit.h)(0x6B12BD33)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h)(0x68D4DD85)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h)(0x68D4DD85)
 I (..\LIB\BSP_Driver\Inc\BSP_TimeStamp.h)(0x6B0975EA)
+I (..\LIB\BSP_Driver\Inc\BSP_CAN.h)(0x6B0FD0AB)
+I (..\LIB\BSP_Driver\Inc\BSP_CanFrame.h)(0x6B0ACAC8)
+I (..\LIB\BSP_Driver\Inc\BSP_Rtos.h)(0x6B0AC46A)
+I (..\LIB\Motor\Inc\Motor_Base.h)(0x6B0D3F2B)
+I (..\LIB\Motor\Inc\Motor_DM.h)(0x6B129589)
+I (..\LIB\APP\Inc\APP_Math.h)(0x6B0FDEE2)
 F (../Core/Src/gpio.c)(0x6B096267)(-xc -std=c11 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-gdwarf-4 -O0 -ffunction-sections -w -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../LIB/BSP_Driver/Inc -I ../LIB/APP/Inc -I ../LIB/Motor/Inc -I ../User/Setup/Inc -finput-charset=UTF-8-I./RTE/_Crawling_robot-ID:/Keil5/Pack/ARM/CMSIS/6.2.0/CMSIS/Core/Include-ID:/Keil5/Pack/Keil/STM32F4xx_DFP/2.12.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o crawling_robot/gpio.o -MMD)
 I (..\Core\Inc\gpio.h)(0x6B096267)
 I (..\Core\Inc\main.h)(0x6AF42994)
@@ -347,9 +353,9 @@ F (..\LIB\APP\Inc\APP_Math.h)(0x6B0FDEE2)()
 F (..\LIB\APP\Src\APP_Math.cpp)(0x6B0FDEE2)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-gdwarf-4 -O0 -ffunction-sections -w -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../LIB/BSP_Driver/Inc -I ../LIB/APP/Inc -I ../LIB/Motor/Inc -I ../User/Setup/Inc -finput-charset=UTF-8-I./RTE/_Crawling_robot-ID:/Keil5/Pack/ARM/CMSIS/6.2.0/CMSIS/Core/Include-ID:/Keil5/Pack/Keil/STM32F4xx_DFP/2.12.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o crawling_robot/app_math.o -MMD)
 I (..\LIB\APP\Inc\APP_Math.h)(0x6B0FDEE2)
 F (..\LIB\Motor\Inc\Motor_Base.h)(0x6B0D3F2B)()
-F (..\LIB\Motor\Inc\Motor_DM.h)(0x6B100773)()
-F (..\LIB\Motor\Src\Motor_DM.cpp)(0x6B100A16)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-gdwarf-4 -O0 -ffunction-sections -w -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../LIB/BSP_Driver/Inc -I ../LIB/APP/Inc -I ../LIB/Motor/Inc -I ../User/Setup/Inc -finput-charset=UTF-8-I./RTE/_Crawling_robot-ID:/Keil5/Pack/ARM/CMSIS/6.2.0/CMSIS/Core/Include-ID:/Keil5/Pack/Keil/STM32F4xx_DFP/2.12.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o crawling_robot/motor_dm.o -MMD)
-I (..\LIB\Motor\Inc\Motor_DM.h)(0x6B100773)
+F (..\LIB\Motor\Inc\Motor_DM.h)(0x6B129589)()
+F (..\LIB\Motor\Src\Motor_DM.cpp)(0x6B1298E7)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-gdwarf-4 -O0 -ffunction-sections -w -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../LIB/BSP_Driver/Inc -I ../LIB/APP/Inc -I ../LIB/Motor/Inc -I ../User/Setup/Inc -finput-charset=UTF-8-I./RTE/_Crawling_robot-ID:/Keil5/Pack/ARM/CMSIS/6.2.0/CMSIS/Core/Include-ID:/Keil5/Pack/Keil/STM32F4xx_DFP/2.12.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o crawling_robot/motor_dm.o -MMD)
+I (..\LIB\Motor\Inc\Motor_DM.h)(0x6B129589)
 I (..\LIB\BSP_Driver\Inc\BSP_CanFrame.h)(0x6B0ACAC8)
 I (..\LIB\Motor\Inc\Motor_Base.h)(0x6B0D3F2B)
 I (..\LIB\APP\Inc\APP_Math.h)(0x6B0FDEE2)
@@ -894,9 +900,9 @@ I (..\Middlewares\Third_Party\FreeRTOS\Source\portable\RVDS\ARM_CM4F\portmacro.h
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\mpu_wrappers.h)(0x68D4DD85)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\task.h)(0x68D4DD85)
 I (..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h)(0x68D4DD85)
-F (..\User\Setup\Inc\Setup_ConfigInit.h)(0x6B0975EA)()
-F (..\User\Setup\Src\Setup_ConfigInit.cpp)(0x6B0989FA)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-gdwarf-4 -O0 -ffunction-sections -w -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../LIB/BSP_Driver/Inc -I ../LIB/APP/Inc -I ../LIB/Motor/Inc -I ../User/Setup/Inc -finput-charset=UTF-8-I./RTE/_Crawling_robot-ID:/Keil5/Pack/ARM/CMSIS/6.2.0/CMSIS/Core/Include-ID:/Keil5/Pack/Keil/STM32F4xx_DFP/2.12.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o crawling_robot/setup_configinit.o -MMD)
-I (..\User\Setup\Inc\Setup_ConfigInit.h)(0x6B0975EA)
+F (..\User\Setup\Inc\Setup_ConfigInit.h)(0x6B12BD33)()
+F (..\User\Setup\Src\Setup_ConfigInit.cpp)(0x6B12BD33)(-xc++ -std=c++17 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar -fno-exceptions-gdwarf-4 -O0 -ffunction-sections -w -I ../Core/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../LIB/BSP_Driver/Inc -I ../LIB/APP/Inc -I ../LIB/Motor/Inc -I ../User/Setup/Inc -finput-charset=UTF-8-I./RTE/_Crawling_robot-ID:/Keil5/Pack/ARM/CMSIS/6.2.0/CMSIS/Core/Include-ID:/Keil5/Pack/Keil/STM32F4xx_DFP/2.12.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F427xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F427xx-o crawling_robot/setup_configinit.o -MMD)
+I (..\User\Setup\Inc\Setup_ConfigInit.h)(0x6B12BD33)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x68D4DE28)
 I (..\Core\Inc\stm32f4xx_hal_conf.h)(0x6B0935E4)
 I (..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h)(0x68D4DE28)
@@ -937,3 +943,10 @@ I (..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h)(0x68D4DD85)
 I (..\LIB\BSP_Driver\Inc\BSP_TimeStamp.h)(0x6B0975EA)
 I (..\Core\Inc\tim.h)(0x6B096268)
 I (..\Core\Inc\main.h)(0x6AF42994)
+I (..\LIB\BSP_Driver\Inc\BSP_CAN.h)(0x6B0FD0AB)
+I (..\Core\Inc\can.h)(0x6B096268)
+I (..\LIB\BSP_Driver\Inc\BSP_CanFrame.h)(0x6B0ACAC8)
+I (..\LIB\BSP_Driver\Inc\BSP_Rtos.h)(0x6B0AC46A)
+I (..\LIB\Motor\Inc\Motor_Base.h)(0x6B0D3F2B)
+I (..\LIB\Motor\Inc\Motor_DM.h)(0x6B129589)
+I (..\LIB\APP\Inc\APP_Math.h)(0x6B0FDEE2)
