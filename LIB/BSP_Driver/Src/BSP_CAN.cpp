@@ -13,6 +13,21 @@ static int can_diag_bus_index(CAN_HandleTypeDef* hcan)
     return -1;
 }
 
+static void can_diag_store_frame(volatile CanFrame& target, const CanFrame& frame)
+{
+    target.ID = frame.ID;
+    target.isextended = frame.isextended;
+    target.DLC = frame.DLC;
+    for (std::size_t i = 0;i<sizeof(frame.data);++i)
+        target.data[i] = frame.data[i];
+}
+
+// 初始化和 Bus-off 恢复使用相同的通知项，避免恢复后漏开诊断中断。
+static const uint32_t kCanNotifications =
+    CAN_IT_RX_FIFO0_MSG_PENDING | CAN_IT_RX_FIFO0_OVERRUN |
+    CAN_IT_TX_MAILBOX_EMPTY | CAN_IT_BUSOFF | CAN_IT_LAST_ERROR_CODE |
+    CAN_IT_ERROR_WARNING | CAN_IT_ERROR_PASSIVE | CAN_IT_ERROR;
+
 static void can_diag_capture(CAN_HandleTypeDef* hcan, uint32_t errorStatusITs)
 {
     int idx = can_diag_bus_index(hcan);
@@ -176,11 +191,7 @@ void CANbus::init()
     }
 	// 激活 FIFO0 接收消息中断和 Bus-off 中断。
     // bxCAN 的 Bus-off 中断还需要同时打开总错误中断。
-    const uint32_t notifications =
-        CAN_IT_RX_FIFO0_MSG_PENDING |
-        CAN_IT_BUSOFF |
-        CAN_IT_ERROR;
-	if (HAL_CAN_ActivateNotification(hcan_, notifications) != HAL_OK)
+	if (HAL_CAN_ActivateNotification(hcan_, kCanNotifications) != HAL_OK)
     {
         HAL_CAN_ActivateNotification_ERROR = 1;
         (void)HAL_CAN_Stop(hcan_);
@@ -199,6 +210,11 @@ bool CANbus::registerMotor(Motor_Base* m)
 	if(m == nullptr || m->bus() != this) return false;
 	for(std::size_t i = 0;i<MAX_MOTORS;++i)
 	{
+		if(motorList_[i] == m)
+			return true;
+	}
+	for(std::size_t i = 0;i<MAX_MOTORS;++i)
+	{
 		if(motorList_[i] == nullptr)
 		{
 			motorList_[i] = m;
@@ -208,34 +224,74 @@ bool CANbus::registerMotor(Motor_Base* m)
 	return false;
 }
 
-volatile HAL_StatusTypeDef success;
-volatile int add_before = 0;
-volatile int add_after = 0;
 bool CANbus::sendFrame(const CanFrame& cf)
 {
-	if (tx_mutex_ == nullptr)
-		return false;
-	if(xSemaphoreTake(tx_mutex_,pdMS_TO_TICKS(1))!=pdTRUE)
-		return false;
-	if(!hcan_)
+	const int idx = can_diag_bus_index(hcan_);
+	HAL_StatusTypeDef status = HAL_ERROR;
+	if (hcan_ == nullptr || tx_mutex_ == nullptr || !can_init_done_ ||
+		cf.DLC > 8U || cf.ID > (cf.isextended ? 0x1FFFFFFFU : 0x7FFU))
 	{
-		xSemaphoreGive(tx_mutex_);
+		if (idx >= 0)
+		{
+			g_can_diag[idx].tx_failed_count++;
+			g_can_diag[idx].last_tx_status = HAL_ERROR;
+		}
 		return false;
 	}
-	
-	CAN_TxHeaderTypeDef tx_header;
-	
-	alignas(4) uint8_t aligned_buf[8];
-	std::memcpy(aligned_buf,cf.data,8);
-	
+	TickType_t wait_ticks = pdMS_TO_TICKS(2);
+	if (wait_ticks == 0U)
+		wait_ticks = 1U;
+	if(xSemaphoreTake(tx_mutex_,wait_ticks)!=pdTRUE)
+	{
+		if (idx >= 0)
+		{
+			g_can_diag[idx].tx_failed_count++;
+			g_can_diag[idx].last_tx_status = HAL_BUSY;
+		}
+		return false;
+	}
+
+	CAN_TxHeaderTypeDef tx_header = {};
+	alignas(4) uint8_t aligned_buf[8] = {};
+	std::memcpy(aligned_buf,cf.data,cf.DLC);
 	tx_header.IDE=cf.isextended ? CAN_ID_EXT : CAN_ID_STD;
 	tx_header.StdId = cf.isextended ? 0U : cf.ID;
 	tx_header.ExtId = cf.isextended ? cf.ID : 0U;
-	tx_header.DLC=8;
+	tx_header.DLC=cf.DLC;
 	tx_header.RTR=CAN_RTR_DATA;
 	tx_header.TransmitGlobalTime = DISABLE;
 	uint32_t tx_mailbox = 0U;
-	HAL_StatusTypeDef status = HAL_CAN_AddTxMessage(hcan_,&tx_header,aligned_buf,&tx_mailbox);
+	const TickType_t wait_start = xTaskGetTickCount();
+
+	// bxCAN 只有三个邮箱。满时让出 CPU，等待邮箱释放后再提交当前帧。
+	while (HAL_CAN_GetState(hcan_) == HAL_CAN_STATE_LISTENING &&
+		   (hcan_->Instance->ESR & CAN_ESR_BOFF) == 0U)
+	{
+		if (HAL_CAN_GetTxMailboxesFreeLevel(hcan_) > 0U)
+		{
+			status = HAL_CAN_AddTxMessage(hcan_,&tx_header,aligned_buf,&tx_mailbox);
+			break;
+		}
+		if (static_cast<TickType_t>(xTaskGetTickCount() - wait_start) >= wait_ticks)
+		{
+			status = HAL_TIMEOUT;
+			if (idx >= 0)
+				g_can_diag[idx].tx_mailbox_timeout_count++;
+			break;
+		}
+		vTaskDelay(1);
+	}
+	if (idx >= 0)
+	{
+		g_can_diag[idx].last_tx_status = status;
+		if (status == HAL_OK)
+			g_can_diag[idx].tx_submit_count++;
+		else
+		{
+			g_can_diag[idx].tx_failed_count++;
+			can_diag_capture(hcan_, 0U);
+		}
+	}
 	xSemaphoreGive(tx_mutex_);
 	return status == HAL_OK;
 }
@@ -249,76 +305,105 @@ bool CANbus::pushRxFromISR(const CanFrame& cf, BaseType_t* pxHigherPriorityTaskW
 void CANbus::rxTaskbody() 
 {
     CanFrame cf;
+    const int idx = can_diag_bus_index(hcan_);
     for (;;) 
     {
         if (rxQueue_.recv(cf, portMAX_DELAY)) 
         {
 
-            for (std::size_t i = 0; i < MAX_MOTORS; ++i) 
+            if (idx >= 0)
+                g_can_diag[idx].rx_task_frame_count++;
+            bool matched = false;
+            for (std::size_t i = 0; i < MAX_MOTORS; ++i)
             {
                 Motor_Base* m = motorList_[i];
 
-                if (m && m->bus() == this && m->matchesFrame(cf)) 
-                   m->updateFeedback(cf);
-            }           
+                if (m && m->bus() == this && m->matchesFrame(cf))
+                {
+                    m->updateFeedback(cf);
+                    matched = true;
+                }
+            }
+            if (idx >= 0)
+            {
+                if (matched)
+                    g_can_diag[idx].rx_matched_frame_count++;
+                else
+                {
+                    g_can_diag[idx].rx_unmatched_frame_count++;
+                    can_diag_store_frame(g_can_diag[idx].last_unmatched_frame, cf);
+                }
+            }
          }
      }  
 }
 
 void CANbus::schedulerTaskbody()
 {
-	CanFrame frames_to_send[kMaxFrames];
+	CanFrame frames_to_send[kMaxFrames] = {};
+	uint32_t control_phase[MAX_MOTORS] = {};
+	TickType_t last_tick = xTaskGetTickCount() - 1U;
+	const int idx = can_diag_bus_index(hcan_);
 	for(;;)
 	{
-		xSemaphoreTake(schedSem_, portMAX_DELAY);
+		if (xSemaphoreTake(schedSem_, portMAX_DELAY) != pdTRUE)
+			continue;
 		if(bus_off_flag_)
 		{
-			HAL_CAN_Stop(hcan_);
-			HAL_CAN_Start(hcan_);
-			HAL_CAN_ActivateNotification(hcan_,CAN_IT_RX_FIFO0_MSG_PENDING |CAN_IT_BUSOFF | CAN_IT_ERROR);
+			if (HAL_CAN_Stop(hcan_) != HAL_OK ||
+				HAL_CAN_Start(hcan_) != HAL_OK ||
+				HAL_CAN_ActivateNotification(hcan_,kCanNotifications) != HAL_OK)
+			{
+				can_diag_capture(hcan_, 0U);
+				continue;
+			}
 			bus_off_flag_ = false;
 		}
-		for (std::size_t i=0 ; i<MAX_MOTORS;++i)
-		{
-			Motor_Base* m = motorList_[i];
-			if (m && (m->get_controlCnt() + 1u) >= static_cast<uint16_t>(1000/m->get_controlFrequency()))
-			{
-				m->update();
-			}
-		}
+		const TickType_t now = xTaskGetTickCount();
+		const TickType_t elapsed_ticks = now - last_tick;
+		last_tick = now;
 		std::size_t frameCnt = 0;
 		for (std::size_t i = 0;i<MAX_MOTORS;++i)
 		{
 			Motor_Base* m=motorList_[i];
 			if(!m)
-			continue;
-			bool m_send = false;
-			if(m)
+				continue;
+			// 按实际经过的 Tick 计时，二值信号量合并唤醒时不补发过期控制帧。
+			// 累加频率余数也可正确处理 300Hz、600Hz 等非整除频率。
+			const uint64_t phase = control_phase[i] +
+				static_cast<uint64_t>(elapsed_ticks) * m->get_controlFrequency();
+			if (phase < configTICK_RATE_HZ)
 			{
-				if(m->get_controlFrequency()!=1000)
-				{
-					uint16_t div = 1000/m->get_controlFrequency();
-					if(m->get_controlCnt()+1u>=div)
-						m_send = true;
-					else
-						m->increment_controlCnt();
-				}
-				else
-				{
-					m_send = true;
-				}
+				control_phase[i] = static_cast<uint32_t>(phase);
+				if (elapsed_ticks > 0U)
+					m->increment_controlCnt();
+				continue;
 			}
-			if (m_send)
-			{
-				frameCnt += m->packCommand(&frames_to_send[frameCnt],(sizeof(frames_to_send)/sizeof(frames_to_send[0])) - frameCnt);
-			}
-			
-			 if (frameCnt >= (sizeof(frames_to_send)/sizeof(frames_to_send[0]))) 
-                break;
+			control_phase[i] = static_cast<uint32_t>(phase % configTICK_RATE_HZ);
+			m->reset_controlCnt();
+			if (frameCnt >= kMaxFrames)
+				break;
+
+			// 打包期间不允许高优先级控制任务改写半组目标参数。
+			taskENTER_CRITICAL();
+			m->update();
+			const std::size_t packed = m->packCommand(&frames_to_send[frameCnt],kMaxFrames - frameCnt);
+			taskEXIT_CRITICAL();
+			if (packed <= kMaxFrames - frameCnt)
+				frameCnt += packed;
 		}
-		
+
+		for (std::size_t i = 0;i<frameCnt;++i)
+		{
+			if (!sendFrame(frames_to_send[i]))
+			{
+				// 总线异常时停止本轮，下一次唤醒重新打包最新目标值。
+				if (idx >= 0)
+					g_can_diag[idx].tx_batch_drop_count += frameCnt - i;
+				break;
+			}
+		}
 	}
-	
 }
 
 bool CANbus::matchesFrameDefault(const CanFrame& cf, uint32_t targetId, bool isExt) {
@@ -345,6 +430,26 @@ void CANbus::SchedTask::run()
 }
 
 
+
+extern "C" void can_global_scheduler_tick_isr(void)
+{
+    // TIM8 在 HAL_Init() 时就已启动，早于 FreeRTOS 调度器。
+    if (xTaskGetSchedulerState() != taskSCHEDULER_RUNNING)
+        return;
+
+    BaseType_t higher_priority_task_woken = pdFALSE;
+    for (const volatile CANbus* bus : g_can_bus_map)
+    {
+        // getInstance() 会提前登记总线，未调用 init() 的总线没有调度任务。
+        if (bus == nullptr || !bus->can_init_done_)
+            continue;
+
+        const SemaphoreHandle_t sem = bus->schedSem_;
+        if (sem != nullptr)
+            xSemaphoreGiveFromISR(sem, &higher_priority_task_woken);
+    }
+    portYIELD_FROM_ISR(higher_priority_task_woken);
+}
 
 /**
  * @brief 全局 CAN FIFO0 接收中断处理函数
@@ -378,17 +483,41 @@ extern "C" void can_global_rx_isr(CAN_HandleTypeDef* hcan)
     {
         if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_header, rx_frame.data) == HAL_OK) 
         {
-            // 当前 CanFrame 用于电机数据帧，不表示远程帧。
-            if (rx_header.RTR != CAN_RTR_DATA || rx_header.DLC > 8U)
-                continue;
-
-			rx_frame.isextended = (rx_header.IDE == CAN_ID_EXT);
-            rx_frame.ID = rx_frame.isextended? rx_header.ExtId:rx_header.StdId;
+            rx_frame.isextended = (rx_header.IDE == CAN_ID_EXT);
+            rx_frame.ID = rx_frame.isextended ? rx_header.ExtId : rx_header.StdId;
             rx_frame.DLC = static_cast<uint8_t>(rx_header.DLC);
+            // HAL 会读取邮箱的全部八字节；DLC 以外的数据不属于当前帧。
+            if (rx_header.DLC <= sizeof(rx_frame.data))
+                std::memset(rx_frame.data + rx_header.DLC, 0, sizeof(rx_frame.data) - rx_header.DLC);
+            if (idx >= 0)
+            {
+                g_can_diag[idx].rx_frame_count++;
+                g_can_diag[idx].last_rx_rtr = rx_header.RTR;
+                can_diag_store_frame(g_can_diag[idx].last_rx_frame, rx_frame);
+            }
+            // 当前 CanFrame 用于电机数据帧，不表示远程帧。
+            if (rx_header.RTR != CAN_RTR_DATA)
+            {
+                if (idx >= 0)
+                    g_can_diag[idx].rx_remote_drop_count++;
+                continue;
+            }
+            if (rx_header.DLC > 8U)
+            {
+                if (idx >= 0)
+                    g_can_diag[idx].rx_invalid_dlc_count++;
+                continue;
+            }
             
             BaseType_t current_woken = pdFALSE;
-            if (!target_bus->pushRxFromISR(rx_frame, &current_woken) && idx >= 0)
-                g_can_diag[idx].rx_queue_drop_count++;
+            const bool queued = target_bus->pushRxFromISR(rx_frame, &current_woken);
+            if (idx >= 0)
+            {
+                if (queued)
+                    g_can_diag[idx].rx_queue_push_count++;
+                else
+                    g_can_diag[idx].rx_queue_drop_count++;
+            }
             
             if(current_woken == pdTRUE)
             {
@@ -397,11 +526,35 @@ extern "C" void can_global_rx_isr(CAN_HandleTypeDef* hcan)
         }
         else
         {
+            if (idx >= 0)
+                g_can_diag[idx].rx_read_error_count++;
             break; // 读取失败或 FIFO 空
         }
     }
 
     portYIELD_FROM_ISR(higher_priority_task_woken);
+}
+
+static void can_tx_complete_isr(CAN_HandleTypeDef* hcan)
+{
+    const int idx = can_diag_bus_index(hcan);
+    if (idx >= 0)
+        g_can_diag[idx].tx_complete_count++;
+}
+
+extern "C" void HAL_CAN_TxMailbox0CompleteCallback(CAN_HandleTypeDef* hcan)
+{
+    can_tx_complete_isr(hcan);
+}
+
+extern "C" void HAL_CAN_TxMailbox1CompleteCallback(CAN_HandleTypeDef* hcan)
+{
+    can_tx_complete_isr(hcan);
+}
+
+extern "C" void HAL_CAN_TxMailbox2CompleteCallback(CAN_HandleTypeDef* hcan)
+{
+    can_tx_complete_isr(hcan);
 }
 
 /**

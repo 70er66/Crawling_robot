@@ -25,6 +25,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "BSP_CAN.h"
 #include "Setup_ConfigInit.h"
 /* USER CODE END Includes */
 
@@ -196,6 +197,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
   if (htim->Instance == TIM8)
   {
     HAL_IncTick();
+    can_global_scheduler_tick_isr();
   }
   /* USER CODE BEGIN Callback 1 */
   if(htim->Instance == TIM4)

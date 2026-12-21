@@ -35,10 +35,11 @@ crawling_robot/main.o: main.cpp ..\Core\Inc\main.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\list.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.h \
   ..\Core\Inc\can.h ..\Core\Inc\tim.h ..\Core\Inc\gpio.h \
-  ..\User\Setup\Inc\Setup_ConfigInit.h \
+  ..\LIB\BSP_Driver\Inc\BSP_CAN.h ..\LIB\BSP_Driver\Inc\BSP_CanFrame.h \
+  ..\LIB\BSP_Driver\Inc\BSP_Rtos.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h \
-  ..\LIB\BSP_Driver\Inc\BSP_TimeStamp.h ..\LIB\BSP_Driver\Inc\BSP_CAN.h \
-  ..\LIB\BSP_Driver\Inc\BSP_CanFrame.h ..\LIB\BSP_Driver\Inc\BSP_Rtos.h \
-  ..\LIB\Motor\Inc\Motor_Base.h ..\LIB\Motor\Inc\Motor_DM.h \
-  ..\LIB\APP\Inc\APP_Math.h
+  ..\LIB\Motor\Inc\Motor_Base.h ..\User\Setup\Inc\Setup_ConfigInit.h \
+  ..\LIB\BSP_Driver\Inc\BSP_TimeStamp.h ..\LIB\Motor\Inc\Motor_DM.h \
+  ..\LIB\APP\Inc\APP_Math.h ..\User\Control\Inc\TestDemo.h \
+  ..\LIB\APP\Inc\APP_ChassisSolving.h

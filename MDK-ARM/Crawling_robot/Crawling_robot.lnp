@@ -12,6 +12,7 @@
 "crawling_robot\bsp_timestamp.o"
 "crawling_robot\bsp_can.o"
 "crawling_robot\app_math.o"
+"crawling_robot\app_chassissolving.o"
 "crawling_robot\motor_dm.o"
 "crawling_robot\stm32f4xx_hal_tim.o"
 "crawling_robot\stm32f4xx_hal_tim_ex.o"
@@ -40,6 +41,7 @@
 "crawling_robot\heap_4.o"
 "crawling_robot\port.o"
 "crawling_robot\setup_configinit.o"
+"crawling_robot\testdemo.o"
 --strict --scatter "Crawling_robot\Crawling_robot.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

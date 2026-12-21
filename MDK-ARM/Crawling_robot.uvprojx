@@ -82,7 +82,7 @@
           </BeforeMake>
           <AfterMake>
             <RunUserProg1>0</RunUserProg1>
-            <RunUserProg2>0</RunUserProg2>
+            <RunUserProg2>1</RunUserProg2>
             <UserProg1Name></UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
@@ -341,7 +341,7 @@
               <MiscControls>-finput-charset=UTF-8</MiscControls>
               <Define>USE_HAL_DRIVER,STM32F427xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../LIB/BSP_Driver/Inc;../LIB/APP/Inc;../LIB/Motor/Inc;../User/Setup/Inc</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc;../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy;../Middlewares/Third_Party/FreeRTOS/Source/include;../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2;../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F;../Drivers/CMSIS/Device/ST/STM32F4xx/Include;../Drivers/CMSIS/Include;../LIB/BSP_Driver/Inc;../LIB/APP/Inc;../LIB/Motor/Inc;../User/Setup/Inc;../User/Control/Inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -752,6 +752,16 @@
               <FileName>APP_Math.cpp</FileName>
               <FileType>8</FileType>
               <FilePath>..\LIB\APP\Src\APP_Math.cpp</FilePath>
+            </File>
+            <File>
+              <FileName>APP_ChassisSolving.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\LIB\APP\Inc\APP_ChassisSolving.h</FilePath>
+            </File>
+            <File>
+              <FileName>APP_ChassisSolving.cpp</FileName>
+              <FileType>8</FileType>
+              <FilePath>..\LIB\APP\Src\APP_ChassisSolving.cpp</FilePath>
             </File>
           </Files>
         </Group>
@@ -2396,6 +2406,18 @@
         </Group>
         <Group>
           <GroupName>User/Control</GroupName>
+          <Files>
+            <File>
+              <FileName>TestDemo.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\User\Control\Inc\TestDemo.h</FilePath>
+            </File>
+            <File>
+              <FileName>TestDemo.cpp</FileName>
+              <FileType>8</FileType>
+              <FilePath>..\User\Control\Src\TestDemo.cpp</FilePath>
+            </File>
+          </Files>
         </Group>
         <Group>
           <GroupName>::CMSIS</GroupName>

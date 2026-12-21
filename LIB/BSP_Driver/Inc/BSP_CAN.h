@@ -10,6 +10,9 @@ extern "C"
     #include "stm32f4xx_hal.h"
     #include "cmsis_os.h"
     #include "BSP_CanFrame.h"
+
+    // 由 1 ms 定时器中断调用，每条已初始化的 CAN 总线每轮只通知一次。
+    void can_global_scheduler_tick_isr(void);
 }
 #endif
 
@@ -27,6 +30,25 @@ struct CanDiagSnapshot
     uint32_t rx_fifo0_cb_count = 0;
     uint32_t bus_off_count = 0;         // 回调中检测到 ESR.BOFF 的次数
     uint32_t rx_queue_drop_count = 0;   // 接收帧未能放入软件队列的次数
+    uint32_t tx_submit_count = 0;       // 成功提交到硬件邮箱的帧数，不代表收到 ACK
+    uint32_t tx_failed_count = 0;       // sendFrame 返回失败的次数
+    uint32_t tx_mailbox_timeout_count = 0; // 等待发送邮箱超时的次数
+    uint32_t tx_batch_drop_count = 0;   // 本轮发送失败后舍弃的剩余帧数
+    uint32_t last_tx_status = HAL_OK;
+    uint32_t tx_complete_count = 0;     // 正常模式下发送成功的完成回调次数
+
+    // 接收链路：硬件 FIFO -> 软件队列 -> 电机匹配。
+    uint32_t rx_frame_count = 0;        // 从硬件 FIFO 成功读出的帧数，含后续被丢弃的帧
+    uint32_t rx_queue_push_count = 0;   // 成功进入软件队列的帧数
+    uint32_t rx_task_frame_count = 0;   // 接收任务成功取出的帧数
+    uint32_t rx_matched_frame_count = 0; // 至少匹配一个电机并调用反馈解析的帧数
+    uint32_t rx_unmatched_frame_count = 0;
+    uint32_t rx_read_error_count = 0;
+    uint32_t rx_remote_drop_count = 0;
+    uint32_t rx_invalid_dlc_count = 0;
+    uint32_t last_rx_rtr = 0;
+    CanFrame last_rx_frame = {};       // 匹配前记录，可直接观察真实 Master_ID 和数据
+    CanFrame last_unmatched_frame = {};
 
     // 原始寄存器
     uint32_t mcr  = 0;
@@ -72,6 +94,7 @@ extern volatile CanDiagSnapshot g_can_diag[2];
 class CANbus
 {
 private:
+	friend void can_global_scheduler_tick_isr(void);
 	CANbus(CAN_HandleTypeDef* hcan);
 	~CANbus() = default;
 	
@@ -90,6 +113,7 @@ public:
 	
 	bool registerMotor(Motor_Base* m);
 	
+	// 仅在任务中调用；邮箱满时最多等待 2ms，true 表示已提交到邮箱。
 	bool sendFrame(const CanFrame& cf);
 	
 	bool pushRxFromISR(const CanFrame& cf, BaseType_t* pxHigherPiorityTaskWoken);

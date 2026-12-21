@@ -41,4 +41,5 @@ crawling_robot/setup_configinit.o: ..\User\Setup\Src\Setup_ConfigInit.cpp \
   ..\Core\Inc\main.h ..\LIB\BSP_Driver\Inc\BSP_CAN.h ..\Core\Inc\can.h \
   ..\LIB\BSP_Driver\Inc\BSP_CanFrame.h ..\LIB\BSP_Driver\Inc\BSP_Rtos.h \
   ..\LIB\Motor\Inc\Motor_Base.h ..\LIB\Motor\Inc\Motor_DM.h \
-  ..\LIB\APP\Inc\APP_Math.h
+  ..\LIB\APP\Inc\APP_Math.h ..\User\Control\Inc\TestDemo.h \
+  ..\LIB\APP\Inc\APP_ChassisSolving.h

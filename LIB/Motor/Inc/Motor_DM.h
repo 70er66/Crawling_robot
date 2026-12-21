@@ -24,6 +24,7 @@ extern "C" {
 
 #include "Motor_Base.h"
 #include <cstring>
+#include <cmath>
 #include "APP_Math.h"
 
 
@@ -35,7 +36,7 @@ extern "C" {
   使用前需通过上位机正确设置电机模式并完成参数标定。P_MAX、V_MAX、TFF_MAX 等参数需与上位机一致，否则会影响控制帧和反馈帧的数值映射。
   确认电机 ID：Slave_ID 用于接收控制帧，对应构造参数 id；Master_ID 用于发送反馈帧并匹配反馈报文，对应构造参数 m_id。两者均需在上位机中设置。
   使用前先发送电机使能帧，再发送控制帧；使用完成后发送电机失能帧。
-* 注意：暂不使用速度模式；该模式的帧格式与当前 CAN 发送方式存在冲突，后续需完善。
+* 速度控制帧使用 DLC=4，其他控制帧和特殊命令使用 DLC=8。
 * 后续可继续扩展电机控制功能和 MIT 模式相关算法。
 */
 
@@ -66,21 +67,19 @@ public:
     ~DM_Motor(){};
 	bool matchesFrame(const CanFrame& cf) const override
     {
-		if(cf.ID!=Master_Id||cf.isextended)
-			return false;
-		else
-			return (cf.ID==Master_Id);
+		return !cf.isextended && cf.ID == Master_Id && cf.DLC == 8U &&
+			(cf.data[0] & 0x0FU) == (DM_Id & 0x0FU);
     }
 //	
 	void updateFeedback(const CanFrame& cf) override;
 	
 	void update() override;
 	
-	std::size_t packCommand(CanFrame outFrames[], std::size_t maxFrames);
+	std::size_t packCommand(CanFrame outFrames[], std::size_t maxFrames) override;
 //以下函数用于设置目标值及切换电机模式
 /*------------------------------------------------------------------------------------*/	
 	void setTargetTotalAngle(float v_target ,float totalAngle_set); 
-    void setTargetRPM(float rpm_set);
+    void setTargetRPM(float rpm_set) override;
 	void setMIT(float pos,float vel,float kp, float kd ,float t_ff);
 	void setFORCEPOS(float pos ,float vel ,float i);
 	void motorEnable(void){dm_mode_=MOTOR_ENABLE_MODE;}
@@ -106,12 +105,12 @@ public:
 private:
 //以下变量用于保存反馈帧解析得到的数据
 /*------------------------------------------------------------------------------------*/
-	uint8_t Master_Id;                          //反馈帧 ID（Master ID）
-	uint8_t DM_Id;                              //电机 ID
+	uint32_t Master_Id;                         //反馈帧 ID（Master ID）
+	uint32_t DM_Id;                             //配置的电机 ID，不能被反馈低四位覆盖
 	uint8_t Error_num = 0;                          //电机错误码
 	
-	int p_int,v_int,i_int,T_Mos_int,T_Rotor_int;
-	float angle,speed,tarque,T_mos,T_Rotor;      				//角度、速度、扭矩
+	int p_int=0,v_int=0,i_int=0,T_Mos_int=0,T_Rotor_int=0;
+	float angle=0.0f,speed=0.0f,tarque=0.0f,T_mos=0.0f,T_Rotor=0.0f; //角度、速度、扭矩
 /*------------------------------------------------------------------------------------*/
 
 
@@ -119,11 +118,11 @@ private:
 /*------------------------------------------------------------------------------------*/
 	const float P_MIN = -12.5f, P_MAX = 12.5f;   //位置映射范围
     const float V_MIN = -30.0f, V_MAX = 30.0f;   //速度映射范围
-    const float I_MAX = 18.0f, I_MIN = -18.0f;		
 	const float KP_MAX =500.0f,KP_MIN=0.0f;
 	const float KD_MAX =5.0f,KD_MIN=0.0f;
 	const float TFF_MAX=10.0f,TFF_MIN=-10.0f;
 	DM_MOTOR_MODE dm_mode_ = MOTOR_DISABLE_MODE;
+	DM_MOTOR_MODE control_mode_ = MOTOR_MIT_MODE; // 特殊命令沿用最近设置的控制模式 ID 偏移
 /*------------------------------------------------------------------------------------*/
 	float P_des=0.0f;                           //目标位置
 	float V_des=0.0f;							//目标速度
