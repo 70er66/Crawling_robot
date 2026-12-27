@@ -74,7 +74,7 @@ void DM_Motor::setTargetTotalAngle(float v_target ,float totalAngle_set)
 
 void DM_Motor::setTargetRPM(float rpm_set)
 {
-	V_des=(rpm_set*2.0f*pi)/60.0f;
+	V_des=(rpm_set*pi)/180.0f;
 	dm_mode_=MOTOR_VEL_MODE;
 	control_mode_=MOTOR_VEL_MODE;
 }

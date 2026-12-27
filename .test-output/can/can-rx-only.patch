@@ -1,0 +1,60 @@
+--- a/LIB/BSP_Driver/Src/BSP_CAN.cpp
++++ b/LIB/BSP_Driver/Src/BSP_CAN.cpp
+@@ -3,6 +3,13 @@
+ static CANbus* g_can_bus_map[2] = {nullptr,nullptr};
+ 
+ volatile CanDiagSnapshot g_can_diag[2] = {};
++
++// Bench diagnostics only. CAN1 stays in normal mode (hardware ACK remains on).
++struct CanRxOnlyWatch {
++    uint32_t samples, rf0r, rf1r, ier, esr;
++    uint32_t by_tag[6], last_id[6], matched[6]; // indices 1..5, slot 0 unused
++};
++volatile CanRxOnlyWatch g_can1_rx_only = {};
+ 
+ static int can_diag_bus_index(CAN_HandleTypeDef* hcan)
+ {
+@@ -321,6 +328,8 @@
+                 if (m && m->bus() == this && m->matchesFrame(cf))
+                 {
+                     m->updateFeedback(cf);
++                    if (idx == 0 && m->getID() >= 1U && m->getID() <= 5U)
++                        ++g_can1_rx_only.matched[m->getID()];
+                     matched = true;
+                 }
+             }
+@@ -359,6 +368,17 @@
+ 			}
+ 			bus_off_flag_ = false;
+ 		}
++        // Skip all motor command generation, including enable and zero setting.
++        // Sample independently of the RX interrupt. Do not release a FIFO here.
++        if (hcan_ == &hcan1)
++        {
++            g_can1_rx_only.rf0r = hcan_->Instance->RF0R;
++            g_can1_rx_only.rf1r = hcan_->Instance->RF1R;
++            g_can1_rx_only.ier = hcan_->Instance->IER;
++            g_can1_rx_only.esr = hcan_->Instance->ESR;
++            ++g_can1_rx_only.samples;
++            continue;
++        }
+ 		const TickType_t now = xTaskGetTickCount();
+ 		const TickType_t elapsed_ticks = now - last_tick;
+ 		last_tick = now;
+@@ -509,6 +529,16 @@
+                 continue;
+             }
+             
++            // Candidates before queueing and Master ID matching.
++            if (idx == 0 && !rx_frame.isextended && rx_frame.DLC == 8U)
++            {
++                const unsigned tag = rx_frame.data[0] & 0x0FU;
++                if (tag >= 1U && tag <= 5U)
++                {
++                    g_can1_rx_only.last_id[tag] = rx_frame.ID;
++                    ++g_can1_rx_only.by_tag[tag];
++                }
++            }
+             BaseType_t current_woken = pdFALSE;
+             const bool queued = target_bus->pushRxFromISR(rx_frame, &current_woken);
+             if (idx >= 0)

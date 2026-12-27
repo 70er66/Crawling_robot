@@ -1,0 +1,53 @@
+--- a/LIB/Module/Inc/Module_Elrs.h
++++ b/LIB/Module/Inc/Module_Elrs.h
+@@ -70,20 +70,40 @@
+ 
+     AirData getAirData()
+     {
+-        AirData_.stick_r_x =((getChannel(1)-992)/992.0f)*100;
+-        AirData_.stick_r_y =((getChannel(2)-992)/992.0f)*100;
+-        AirData_.stick_l_y =((getChannel(3)-992)/992.0f)*100;
+-        AirData_.stick_l_x =((getChannel(4)-992)/992.0f)*100;
+-        AirData_.SWA = getChannel(5) > 992? true:false;
+-        AirData_.SWB = getChannel(6) > 992? true:false;
+-        AirData_.SWC = getChannel(7) > 992? true:false;
+-        AirData_.SWD = getChannel(8) > 992? true:false;
+-        AirData_.SWE = getChannel(9) > 992? true:false;
+-        AirData_.roll =((getChannel(10)-992)/992.0f)*100;
++        uint16_t ch[CHANNEL_COUNT];
++        if (!getChannels(ch))
++        {
++            AirData_ = {};
++            return AirData_;
++        }
++
++        AirData_.stick_r_x = toPercent(ch[0]);
++        AirData_.stick_r_y = toPercent(ch[1]);
++        AirData_.stick_l_y = toPercent(ch[2]);
++        AirData_.stick_l_x = toPercent(ch[3]);
++        AirData_.SWA = ch[4] > CRSF_MID;
++        AirData_.SWB = ch[5] > CRSF_MID;
++        AirData_.SWC = ch[6] > CRSF_MID;
++        AirData_.SWD = ch[7] > CRSF_MID;
++        AirData_.SWE = ch[8] > CRSF_MID;
++        AirData_.roll = toPercent(ch[9]);
+         return AirData_;
+     }
+ 
+ private:
++    // 标准行程的 CRSF 原始值。两侧行程相差 1 个计数。
++    static constexpr uint16_t CRSF_MIN = 172;
++    static constexpr uint16_t CRSF_MID = 992;
++    static constexpr uint16_t CRSF_MAX = 1811;
++
++    static float toPercent(uint16_t raw)
++    {
++        if (raw <= CRSF_MIN) return -100.0f;
++        if (raw >= CRSF_MAX) return 100.0f;
++        const int span = raw >= CRSF_MID ? CRSF_MAX - CRSF_MID : CRSF_MID - CRSF_MIN;
++        return (static_cast<int>(raw) - CRSF_MID) * 100.0f / span;
++    }
++
+     // 保持单例
+     explicit Elrs(UART_HandleTypeDef* huart);
+ 

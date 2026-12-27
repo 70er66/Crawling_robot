@@ -24,6 +24,7 @@ crawling_robot/setup_configinit.o: ..\User\Setup\Src\Setup_ConfigInit.cpp \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
+  ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\FreeRTOS.h \
   ..\Core\Inc\FreeRTOSConfig.h \
@@ -37,9 +38,10 @@ crawling_robot/setup_configinit.o: ..\User\Setup\Src\Setup_ConfigInit.cpp \
   ..\Middlewares\Third_Party\FreeRTOS\Source\CMSIS_RTOS_V2\cmsis_os2.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\queue.h \
   ..\Middlewares\Third_Party\FreeRTOS\Source\include\semphr.h \
+  ..\Core\Inc\usart.h ..\Core\Inc\main.h \
   ..\LIB\BSP_Driver\Inc\BSP_TimeStamp.h ..\Core\Inc\tim.h \
-  ..\Core\Inc\main.h ..\LIB\BSP_Driver\Inc\BSP_CAN.h ..\Core\Inc\can.h \
+  ..\LIB\BSP_Driver\Inc\BSP_CAN.h ..\Core\Inc\can.h \
   ..\LIB\BSP_Driver\Inc\BSP_CanFrame.h ..\LIB\BSP_Driver\Inc\BSP_Rtos.h \
   ..\LIB\Motor\Inc\Motor_Base.h ..\LIB\Motor\Inc\Motor_DM.h \
-  ..\LIB\APP\Inc\APP_Math.h ..\User\Control\Inc\TestDemo.h \
-  ..\LIB\APP\Inc\APP_ChassisSolving.h
+  ..\LIB\APP\Inc\APP_Math.h ..\LIB\Module\Inc\Module_Elrs.h \
+  ..\User\Control\Inc\TestDemo.h ..\LIB\APP\Inc\APP_ChassisSolving.h

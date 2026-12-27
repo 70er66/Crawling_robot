@@ -16,7 +16,7 @@ extern "C" {
     #include "task.h"
     #include "queue.h"
     #include "semphr.h"
-    
+    #include "usart.h"
     void ALL_Setup_ConfigInit(void);
 }
 
@@ -25,7 +25,7 @@ extern "C" {
 #include "BSP_TimeStamp.h"
 #include "BSP_CAN.h"
 #include "Motor_DM.h"
-
+#include "Module_Elrs.h"
 
 /*==============Controller===============*/
 

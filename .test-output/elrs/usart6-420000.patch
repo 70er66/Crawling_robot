@@ -1,0 +1,23 @@
+--- a/Core/Src/usart.c
++++ b/Core/Src/usart.c
+@@ -39,7 +39,7 @@
+ 
+   /* USER CODE END USART6_Init 1 */
+   huart6.Instance = USART6;
+-  huart6.Init.BaudRate = 115200;
++  huart6.Init.BaudRate = 420000;
+   huart6.Init.WordLength = UART_WORDLENGTH_8B;
+   huart6.Init.StopBits = UART_STOPBITS_1;
+   huart6.Init.Parity = UART_PARITY_NONE;
+--- a/Crawling_robot.ioc
++++ b/Crawling_robot.ioc
+@@ -176,7 +176,8 @@
+ RCC.VcooutputI2SQ=192000000
+ TIM4.IPParameters=Prescaler
+ TIM4.Prescaler=179
+-USART6.IPParameters=VirtualMode
++USART6.BaudRate=420000
++USART6.IPParameters=VirtualMode,BaudRate
+ USART6.VirtualMode=VM_ASYNC
+ VP_FREERTOS_VS_CMSIS_V2.Mode=CMSIS_V2
+ VP_FREERTOS_VS_CMSIS_V2.Signal=FREERTOS_VS_CMSIS_V2

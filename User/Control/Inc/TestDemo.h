@@ -11,7 +11,8 @@ extern "C" {
 #endif
 
 #ifdef __cplusplus
-
+#include "main.h"
+#include "usart.h"
 #include "Motor_Base.h"
 #include <cstring>
 #include "APP_Math.h"
@@ -19,10 +20,18 @@ extern "C" {
 #include "BSP_TimeStamp.h"
 #include "BSP_Rtos.h"
 #include "APP_ChassisSolving.h"
+#include "Module_Elrs.h"
 
 #define R_WHEEL_LEFT   0.1f
 #define R_WHEEL_RIGHT  0.1f
 #define DLR            0.2f
+#define CLAW_MAX_ANGLE  60.0f
+#define CLAW_MIN_ANGLE  -60.0f
+#define SUPPORT_MAX_ANGLE  60.0f
+#define SUPPORT_MIN_ANGLE  0
+#define WHEEL_MAX_SPEED  1.0f
+#define MOTOR_MAX_SPEED  45.0f // 除底盘电机外所有电机可以运行的最大瞬时速度
+
 namespace DMMotorTest
 {
 	typedef struct
@@ -50,6 +59,8 @@ namespace DMMotorTest
 		bool is_motor_enable = false;
 		bool is_motor_setzero = false;//电机上电初始化标志位
 
+		bool is_roll_init = false;
+
 	}StateFlag;
 }
 
@@ -65,7 +76,18 @@ public:
 			return false;
 		return this->start(osPriorityAboveNormal,256);
 	};
-		
+	
+	
+	float constrain(float value, float min_value, float max_value)
+	{
+		if (value < min_value)
+			return min_value;
+		else if (value > max_value)
+			return max_value;
+		else
+			return value;
+	}
+
 	void loop() override;
 	bool registerMotors(DM_Motor* claw_l_motor,DM_Motor* claw_r_motor,DM_Motor* wheel_l_motor,DM_Motor* wheel_r_motor,DM_Motor* support_motor)
 	{
@@ -127,7 +149,11 @@ public:
 		wheel_r_motor_param_.speed=speed;
 		return true;
 	}
-
+	
+	float rad_to_deg(float* rad)
+	{
+		return *rad*pi/180;
+	}
 	bool Calibrate();
 	bool Manual();
 	bool Auto();
@@ -157,6 +183,8 @@ private:
 	DMMotorTest::DemoState demo_state_=DMMotorTest::STATE_IDEL;  //由遥控器控制
 	DMMotorTest::StateFlag state_flag_; 
 	Chassis_solving Chassis_{R_WHEEL_LEFT,R_WHEEL_RIGHT,DLR};
+	AirData AirData_;
+	float pi = 3.1415926;
 	
 };
 

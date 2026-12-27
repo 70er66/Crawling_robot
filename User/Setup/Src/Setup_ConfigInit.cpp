@@ -33,6 +33,7 @@ void ALL_Setup_ConfigInit(void)
 	CAN_Motor_Init();
 	testdemo.registerMotors(&ClawLeft_Motor,&ClawRight_Motor,&WheelLeft_Motor,&WheelRight_Motor,&Support_Motor);
 	testdemo.init();
+	Elrs::getInstance(&huart6).init();
 }
 
 

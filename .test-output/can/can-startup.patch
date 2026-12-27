@@ -1,0 +1,75 @@
+--- a/User/Control/Inc/TestDemo.h
++++ b/User/Control/Inc/TestDemo.h
+@@ -173,7 +173,7 @@
+ 	DM_Motor* wheel_r_motor_=nullptr;
+ 	DM_Motor* support_motor_=nullptr;
+ 	
+-	uint8_t test_num_=0;
++	uint8_t test_num_=0xFF; // 默认不执行支撑电机测试，尤其不可循环置零
+ 	DMMotorTest::MotorControlParam claw_l_motor_param_={0,0,0,0,0};
+ 	DMMotorTest::MotorControlParam claw_r_motor_param_={0,0,0,0,0};
+ 	DMMotorTest::MotorControlParam wheel_l_motor_param_={0,0,0,0,0};
+--- a/LIB/Motor/Inc/Motor_DM.h
++++ b/LIB/Motor/Inc/Motor_DM.h
+@@ -83,9 +83,11 @@
+ 	void setMIT(float pos,float vel,float kp, float kd ,float t_ff);
+ 	void setFORCEPOS(float pos ,float vel ,float i);
+ 	void motorEnable(void){dm_mode_=MOTOR_ENABLE_MODE;}
+-	void motorDisable(void){dm_mode_=MOTOR_DISABLE_MODE;}
+-	void motorSetZero(void){dm_mode_=MOTOR_SETZERO_MODE;}
+-	void motorClearErr(void){dm_mode_=MOTOR_CLEARERR_MODE;}
++    // 在已选择 MIT / 速度等控制模式后，锁存一次启动请求，不受下一轮目标刷新影响。
++    void requestStartupEnable(){startup_enable_pending_ = true;}
++	void motorDisable(void){startup_enable_pending_=false; dm_mode_=MOTOR_DISABLE_MODE;}
++	void motorSetZero(void){startup_enable_pending_=false; dm_mode_=MOTOR_SETZERO_MODE;}
++	void motorClearErr(void){startup_enable_pending_=false; dm_mode_=MOTOR_CLEARERR_MODE;}
+ 	
+ /*------------------------------------------------------------------------------------*/
+ 
+@@ -121,6 +123,7 @@
+ 	const float KP_MAX =500.0f,KP_MIN=0.0f;
+ 	const float KD_MAX =5.0f,KD_MIN=0.0f;
+ 	const float TFF_MAX=10.0f,TFF_MIN=-10.0f;
++	bool startup_enable_pending_ = false;
+ 	DM_MOTOR_MODE dm_mode_ = MOTOR_DISABLE_MODE;
+ 	DM_MOTOR_MODE control_mode_ = MOTOR_MIT_MODE; // 特殊命令沿用最近设置的控制模式 ID 偏移
+ /*------------------------------------------------------------------------------------*/
+--- a/LIB/Motor/Src/Motor_DM.cpp
++++ b/LIB/Motor/Src/Motor_DM.cpp
+@@ -147,7 +147,8 @@
+     cf.DLC = 8;
+     cf.isextended = false;
+     std::memset(cf.data, 0, 8);
+-	switch (dm_mode_)
++	// CAN 调度任务在临界区内打包。普通目标刷新不能覆盖未打包的启动请求。
++	switch (startup_enable_pending_ ? MOTOR_ENABLE_MODE : dm_mode_)
+ 	{
+ 		case MOTOR_MIT_MODE:
+ 		{
+@@ -222,6 +223,7 @@
+ 				cf.data[i]=0xFF;
+ 			}
+ 			cf.data[7]=0xFC;
++			startup_enable_pending_ = false;
+ 			break;
+ 		}
+ 		case MOTOR_DISABLE_MODE:
+--- a/User/Control/Src/TestDemo.cpp
++++ b/User/Control/Src/TestDemo.cpp
+@@ -103,11 +103,11 @@
+ {
+     if(!state_flag_.is_motor_enable)
+     {
+-        this->support_motor_->motorEnable();
+-        this->claw_l_motor_->motorEnable();
+-        this->claw_r_motor_->motorEnable();
+-        this->wheel_l_motor_->motorEnable();
+-        this->wheel_r_motor_->motorEnable();
++        this->support_motor_->requestStartupEnable();
++        this->claw_l_motor_->requestStartupEnable();
++        this->claw_r_motor_->requestStartupEnable();
++        this->wheel_l_motor_->requestStartupEnable();
++        this->wheel_r_motor_->requestStartupEnable();
+         state_flag_.is_motor_enable = true;
+     }
+     if(this->support_motor_->getErrorNum()==0x01&&wheel_l_motor_->getErrorNum()==0x01

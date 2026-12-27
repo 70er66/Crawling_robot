@@ -79,7 +79,7 @@ public:
 //以下函数用于设置目标值及切换电机模式
 /*------------------------------------------------------------------------------------*/	
 	void setTargetTotalAngle(float v_target ,float totalAngle_set); 
-    void setTargetRPM(float rpm_set) override;
+    void setTargetRPM(float rpm_set);
 	void setMIT(float pos,float vel,float kp, float kd ,float t_ff);
 	void setFORCEPOS(float pos ,float vel ,float i);
 	void motorEnable(void){dm_mode_=MOTOR_ENABLE_MODE;}
