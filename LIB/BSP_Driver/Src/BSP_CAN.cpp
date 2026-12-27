@@ -314,15 +314,13 @@ void CANbus::rxTaskbody()
             if (idx >= 0)
                 g_can_diag[idx].rx_task_frame_count++;
             bool matched = false;
+            const TickType_t rx_tick = xTaskGetTickCount();
             for (std::size_t i = 0; i < MAX_MOTORS; ++i)
             {
                 Motor_Base* m = motorList_[i];
 
-                if (m && m->bus() == this && m->matchesFrame(cf))
-                {
-                    m->updateFeedback(cf);
+                if (m && m->bus() == this && m->receiveFeedback(cf, rx_tick))
                     matched = true;
-                }
             }
             if (idx >= 0)
             {

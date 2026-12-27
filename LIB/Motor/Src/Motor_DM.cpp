@@ -68,15 +68,13 @@ void DM_Motor::setTargetTotalAngle(float v_target ,float totalAngle_set)
 	
 	V_des=(v_target*pi)/180;
 	P_des=(totalAngle_set*pi)/180;
-	dm_mode_=MOTOR_POSVEL_MODE;
-	control_mode_=MOTOR_POSVEL_MODE;
+	selectControlMode(MOTOR_POSVEL_MODE);
 }
 
 void DM_Motor::setTargetRPM(float rpm_set)
 {
 	V_des=(rpm_set*pi)/180.0f;
-	dm_mode_=MOTOR_VEL_MODE;
-	control_mode_=MOTOR_VEL_MODE;
+	selectControlMode(MOTOR_VEL_MODE);
 }
 
 void DM_Motor::setMIT(float pos,float vel,float kp, float kd ,float t_ff )
@@ -86,8 +84,7 @@ void DM_Motor::setMIT(float pos,float vel,float kp, float kd ,float t_ff )
 	Kp=kp;
 	Kd=kd;
 	T_ff=t_ff;
-	dm_mode_=MOTOR_MIT_MODE;
-	control_mode_=MOTOR_MIT_MODE;
+	selectControlMode(MOTOR_MIT_MODE);
 }
 
 void DM_Motor::setFORCEPOS(float pos ,float vel ,float i)
@@ -97,8 +94,7 @@ void DM_Motor::setFORCEPOS(float pos ,float vel ,float i)
 		P_des=(pos*pi)/180;
 		V_des=(vel*100*pi)/180;
 		I_des=(i*10000);
-		dm_mode_=MOTOR_FORCEPOS_MODE;
-		control_mode_=MOTOR_FORCEPOS_MODE;
+		selectControlMode(MOTOR_FORCEPOS_MODE);
 	}
 }
 
@@ -217,6 +213,10 @@ std::size_t DM_Motor:: packCommand(CanFrame outFrames[], std::size_t maxFrames)
 		}
 		case MOTOR_ENABLE_MODE:
 		{
+			// 本次仅打包一次 FC。是否真正使能由反馈确认，未确认时由控制任务限频重试。
+			dm_mode_ = control_mode_;
+			if (Error_num > 0x01U)
+				return 0;
 			for(int i =0;i<7;i++)
 			{
 				cf.data[i]=0xFF;
@@ -275,38 +275,7 @@ std::size_t DM_Motor:: packCommand(CanFrame outFrames[], std::size_t maxFrames)
 }
 
 
-//后续更新，敬请期待！(*^▽^*)
+// 目标由控制任务写入，调度器在 packCommand() 中编码。
 void DM_Motor::update()
 {
-	switch(type_)
-	{
-		case J4310_Type:
-		{
-			switch(dm_mode_)
-			{
-				case MOTOR_MIT_MODE:
-				{
-					break;
-				}
-				case  MOTOR_POSVEL_MODE:
-				{
-					break;
-				}
-				case MOTOR_VEL_MODE:
-				{
-					break;
-				}
-				
-			}
-			break;
-		}
-		case J4340_Type:
-		{
-			break;
-		}
-		case M3519_Type:
-		{
-			break;
-		}
-	}
 }

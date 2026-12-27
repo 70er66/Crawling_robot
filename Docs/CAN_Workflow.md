@@ -6,12 +6,12 @@
 
 ```mermaid
 flowchart TD
-    A["DMMotorTestDemo::loop()"] --> B["DMMotorTestDemo::update()"]
-    B --> C["setMIT() / setTargetTotalAngle()"]
-    C --> D["test_num_ 分支<br/>置零、使能或写入下轮目标"]
-    C --> E["电机对象中的目标和模式"]
-    D -->|"0 或 1"| E
-    D -.->|"2 写入缓存，下一轮使用"| B
+    A["DMMotorTestDemo::loop()"] --> H1["检查五台反馈，启动时按需请求使能"]
+    H1 --> B["Manual() / Stop() → update()"]
+    B --> C["setMIT() / setTargetRPM()"]
+    C --> E["各电机最新目标、待打包使能请求"]
+    C --> D["可选支撑电机测试，默认关闭"]
+    D --> E
     T["TIM8 更新中断"] --> I["can_global_scheduler_tick_isr()"]
     I -->|"schedSem_ 二值信号量"| S["CAN_Sched<br/>schedulerTaskbody()"]
     E -.->|"到期时读取"| P["DM_Motor::update() → packCommand()"]
@@ -21,8 +21,9 @@ flowchart TD
     CAN -->|"发送成功"| X["邮箱完成回调 → tx_complete_count"]
     CAN -->|"FIFO0 收到报文"| R["can_global_rx_isr()"]
     R -->|"rxQueue_ 帧队列"| Q["CAN_Rx<br/>rxTaskbody()"]
-    Q --> M["matchesFrame() → updateFeedback()"]
-    M -.->|"更新 Error_num 等反馈"| P
+    Q --> M["receiveFeedback() → matchesFrame() → updateFeedback()"]
+    M -.->|"更新状态、计数与时间"| H1
+    M -.->|"更新 Error_num"| P
     CAN -->|"Bus-off"| H["HAL_CAN_ErrorCallback()"]
     H -->|"设置标志并唤醒"| S
 ```
@@ -75,26 +76,24 @@ flowchart TD
 <a id="control"></a>
 ## 2　控制任务如何修改五台电机
 
-[周期任务入口](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L176) 首次调用 [`ensureDWTReady()`](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L248)，循环执行 [`DMMotorTestDemo::loop()`](../User/Control/Src/TestDemo.cpp#L21)，用 [`cyclesToUs()`](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L260) 统计耗时，再用 [`vTaskDelayUntil()`](../Middlewares/Third_Party/FreeRTOS/Source/tasks.c#L1257) 等待下一周期。当前周期为 [1 Tick，即 1 ms](../Core/Inc/FreeRTOSConfig.h#L68)。
+[周期任务入口](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L176) 首次调用 [`ensureDWTReady()`](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L248)，循环执行 [`DMMotorTestDemo::loop()`](../User/Control/Src/TestDemo.cpp#L26)，用 [`cyclesToUs()`](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L260) 统计耗时，再用 [`vTaskDelayUntil()`](../Middlewares/Third_Party/FreeRTOS/Source/tasks.c#L1257) 等待下一周期。当前周期为 [1 Tick，即 1 ms](../Core/Inc/FreeRTOSConfig.h#L68)。
 
-每轮 `loop()` **先调用 [`DMMotorTestDemo::update()`](../User/Control/Src/TestDemo.cpp#L9)，再执行 `switch (test_num_)`**。下表按代码中的更新顺序排列。参数设置函数是写入测试任务缓存的入口，此循环只在分支 2 调用 `setSupport_Angel()`。
+**启动时能单独观察任意一台电机，五台全部就绪后进入手动控制。** [控制任务](../User/Control/Src/TestDemo.cpp#L26)每 1 ms 检查各电机状态，然后通过 `update()` 写入五台目标。[CAN1 调度器](../User/Setup/Src/Setup_ConfigInit.cpp#L22)按每台 500 Hz 打包。五台共用 CAN1，每轮依次发送各自的帧。
 
-| 电机及型号 | 测试参数入口 | update() 写入电机对象 | 常规发送 ID | 反馈 ID |
+| 电机及型号 | 工作模式 | 使能及控制 ID | 反馈 Master ID | 反馈首字节低四位 |
 |---|---|---|---|---|
-| 左爪 `ClawLeft_Motor` · J4310 | [`setClaw_L_Angel()`](../User/Control/Inc/TestDemo.h#L74) | [`setMIT()`](../LIB/Motor/Src/Motor_DM.cpp#L82) | `0x001` | `0x001` |
-| 右爪 `ClawRight_Motor` · J4310 | [`setClaw_R_Angel()`](../User/Control/Inc/TestDemo.h#L83) | `setMIT()` | `0x002` | `0x002` |
-| 左轮 `WheelLeft_Motor` · M3519 | [`setWheel_L_Angel()`](../User/Control/Inc/TestDemo.h#L93) | [`setTargetTotalAngle(speed, angle)`](../LIB/Motor/Src/Motor_DM.cpp#L66) | `0x103` | `0x003` |
-| 右轮 `WheelRight_Motor` · M3519 | [`setWheel_R_Angel()`](../User/Control/Inc/TestDemo.h#L101) | `setTargetTotalAngle(speed, angle)` | `0x104` | `0x004` |
-| 支撑 `Support_Motor` · J4340 | [`setSupport_Angel()`](../User/Control/Inc/TestDemo.h#L64) | `setMIT()`，随后可能被特殊命令覆盖 | `0x005` | `0x005` |
+| 左爪 `ClawLeft_Motor` · J4310 | MIT | `0x001` | `0x001` | 1 |
+| 右爪 `ClawRight_Motor` · J4310 | MIT | `0x002` | `0x002` | 2 |
+| 左轮 `WheelLeft_Motor` · M3519 | 速度 | `0x203` | `0x003` | 3 |
+| 右轮 `WheelRight_Motor` · M3519 | 速度 | `0x204` | `0x004` | 4 |
+| 支撑 `Support_Motor` · J4340 | MIT | `0x005` | `0x005` | 5 |
 
-ID 由 [对象构造参数](../User/Setup/Src/Setup_ConfigInit.cpp#L6) 和 [打包时的模式偏移](../LIB/Motor/Src/Motor_DM.cpp#L141) 决定。轮电机采用位置速度模式，控制 ID 加 `0x100`，反馈仍按 `Master_Id` 匹配。
+1. [启动检查](../User/Control/Src/TestDemo.cpp#L87)首次及之后每隔 100 ms 向状态为 0 的电机请求使能。未收到反馈的电机初值也为 0。已使能电机保持通信，故障电机不会自动清错。
+2. 驱动保留待发送的使能请求。连续刷新目标不会覆盖它，`packCommand()` 打包一次末字节为 `FC` 的帧后恢复控制模式。只有电机的实际回传能确认使能。双轮速度模式控制 ID 加 `0x200`，反馈 ID 不加偏移。
+3. 五台都有 100 ms 内的有效反馈且状态均为 1 时，`testdemo.state_flag_.is_motor_enable` 为真。首次全部就绪后，`is_calibrate` 置位，进入手动模式。任一电机状态异常、反馈超时或遥控离线时，正常手动控制将轮速和 MIT 增益、前馈置零。这不等同于机械制动或保持支撑力。全部反馈和遥控恢复后可继续控制，运行中失能的电机不会自动重新使能。
+4. [手动模式](../User/Control/Src/TestDemo.cpp#L118)使用右摇杆纵向控制前进，横向控制转向，左摇杆横向联动双爪。支撑角取旋钮相对进入手动控制时的正向偏移。轮速沿用原驱动换算，底盘解算输出再乘 `π/180`，实车速度需要单独校准。
 
-| [test_num_](../User/Control/Inc/TestDemo.h#L124) | update() 之后的动作 | CAN_Sched 读取时的结果 |
-|---|---|---|
-| `0`，默认 | [`motorSetZero()`](../LIB/Motor/Inc/Motor_DM.h#L87) | 支撑电机切到置零模式。`test_num_` 保持为 0 时，每轮重新设置，可能反复发送末字节 `FE` 的命令。 |
-| `1` | [`motorEnable()`](../LIB/Motor/Inc/Motor_DM.h#L85) | 支撑电机切到使能模式，末字节 `FC`。该分支只操作支撑电机。 |
-| `2` | `setSupport_Angel(60.0f, 10.0f, 0.5f, 0.1f, 0.0f)` | 写入测试参数缓存。下一次 `update()` 才通过 `setMIT()` 写入支撑电机，实际发帧还要通过状态检查。 |
-| 其他 | `default` 直接退出分支 | 保留本轮 `update()` 写入的控制模式和参数。 |
+[单机调试开关](../User/Control/Inc/TestDemo.h#L178) `test_num_` 默认为 `0xFF`。正常联动时保持该值。显式选 0 会反复写入支撑电机零点，选 1 会重复请求支撑使能，选 2 在五台就绪时覆盖支撑目标。
 
 <a id="tick"></a>
 ## 3　TIM8 如何唤醒 CAN_Sched
@@ -120,23 +119,23 @@ ID 由 [对象构造参数](../User/Setup/Src/Setup_ConfigInit.cpp#L6) 和 [打�
 
 1. [取信号量](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L349)后先检查 `bus_off_flag_`。若置位，先走[恢复流程](#error)。
 2. 调用 [`xTaskGetTickCount()`](../Middlewares/Third_Party/FreeRTOS/Source/tasks.c#L2304)，算出距上次调度的 `elapsed_ticks`，遍历 `motorList_`。每台电机计算 `phase = 上次余数 + elapsed_ticks × get_controlFrequency()`。当 `phase >= configTICK_RATE_HZ`（当前为 1000）时，该电机到期。
-3. [未到期](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L373)时保存余数，有新 Tick 则调用 [`increment_controlCnt()`](../LIB/Motor/Inc/Motor_Base.h#L96) 并跳过该电机。到期时保留 `phase % configTICK_RATE_HZ`，调用 [`reset_controlCnt()`](../LIB/Motor/Inc/Motor_Base.h#L95)。调度依据是 `phase`，[`get_controlCnt()`](../LIB/Motor/Inc/Motor_Base.h#L94) 可供观察。
-4. [临界区内](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L388)依次执行 `taskENTER_CRITICAL()` → [`DM_Motor::update()`](../LIB/Motor/Src/Motor_DM.cpp#L279) → [`DM_Motor::packCommand()`](../LIB/Motor/Src/Motor_DM.cpp#L134) → `taskEXIT_CRITICAL()`。这里的 `DM_Motor::update()` 当前只有模式分支，实际编码在 `packCommand()` 中完成。
+3. [未到期](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L373)时保存余数，有新 Tick 则调用 [`increment_controlCnt()`](../LIB/Motor/Inc/Motor_Base.h#L113) 并跳过该电机。到期时保留 `phase % configTICK_RATE_HZ`，调用 [`reset_controlCnt()`](../LIB/Motor/Inc/Motor_Base.h#L112)。调度依据是 `phase`，[`get_controlCnt()`](../LIB/Motor/Inc/Motor_Base.h#L111) 可供观察。
+4. [临界区内](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L388)依次执行 `taskENTER_CRITICAL()` → [`DM_Motor::update()`](../LIB/Motor/Src/Motor_DM.cpp#L279) → [`DM_Motor::packCommand()`](../LIB/Motor/Src/Motor_DM.cpp#L130) → `taskEXIT_CRITICAL()`。这里的 `DM_Motor::update()` 当前为空，实际编码在 `packCommand()` 中完成。
 5. `packCommand()` 成功返回 1，将帧计入 `frames_to_send`。返回 0 时跳过该帧。遍历完电机后，再逐帧调用 [`CANbus::sendFrame()`](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L227)。
 
-[`get_controlFrequency()`](../LIB/Motor/Inc/Motor_Base.h#L93) 默认返回 [1000 Hz](../LIB/Motor/Inc/Motor_Base.h#L123)。[`reset_controlFrequency()`](../LIB/Motor/Inc/Motor_Base.h#L84) 支持 100 至 1000 Hz 的 100 Hz 整数倍。当前工程使用默认值。若任务落后，单次遍历每台达妙电机最多打包一帧，不补发积压的历史指令。
+五台电机都通过 [`reset_controlFrequency(500)`](../User/Setup/Src/Setup_ConfigInit.cpp#L22) 把默认 1000 Hz 改为 500 Hz。若任务落后，每次遍历每台电机最多打包一帧，不补发积压的历史指令。
 
 ### 4.2　packCommand() 的分支
 
-`control_mode_` 选择控制 ID 偏移，`dm_mode_` 选择载荷。常规控制要求 `Error_num == 0x01` 且对应参数通过 `std::isfinite()` 检查。`Error_num` [初值为 0](../LIB/Motor/Inc/Motor_DM.h#L110)，由接收任务从反馈帧更新。**调度任务已运行也可能没有常规控制帧可发。** 例如刚上电、还没有收到任何有效反馈时，若控制任务已执行默认分支 0，支撑电机的置零帧可以打包，其余四台电机的常规帧会被状态检查拦下。
+`control_mode_` 选择控制 ID 偏移，`dm_mode_` 选择载荷。常规控制要求 `Error_num == 0x01` 且目标参数为有限数值。旧程序只在首轮设置使能，1 ms 后的目标更新可能先于 2 ms 的 CAN 打包覆盖使能。此时普通控制帧又被状态检查拦下，只有支撑电机的默认置零分支持续发帧。当前驱动通过 [`selectControlMode()`](../LIB/Motor/Inc/Motor_DM.h#L107) 保留使能请求，默认关闭支撑测试。
 
 | 设置函数 | 编码方式 | 本轮测试是否使用 |
 |---|---|---|
-| [`setMIT()`](../LIB/Motor/Src/Motor_DM.cpp#L82) | `DM_Id`，8 字节。[`float_to_uint()`](../LIB/Motor/Src/Motor_DM.cpp#L122) 先限幅，再将位置编码为 16 位，速度、Kp、Kd、前馈扭矩各编码为 12 位。 | 双爪、支撑 |
-| [`setTargetTotalAngle()`](../LIB/Motor/Src/Motor_DM.cpp#L66) | `DM_Id + 0x100`，8 字节。参数顺序为速度、角度，载荷顺序为位置、速度，各 4 字节。 | 双轮 |
-| [`setTargetRPM()`](../LIB/Motor/Src/Motor_DM.cpp#L75) | `DM_Id + 0x200`，4 字节速度。 | 未调用 |
-| [`setFORCEPOS()`](../LIB/Motor/Src/Motor_DM.cpp#L93) | `DM_Id + 0x300`，4 字节位置、2 字节速度、2 字节电流。设置函数只处理 J4310、J4340。 | 未调用 |
-| [`motorEnable()`](../LIB/Motor/Inc/Motor_DM.h#L85)、[`motorDisable()`](../LIB/Motor/Inc/Motor_DM.h#L86)、[`motorSetZero()`](../LIB/Motor/Inc/Motor_DM.h#L87)、[`motorClearErr()`](../LIB/Motor/Inc/Motor_DM.h#L88) | 特殊命令沿用最近的 `control_mode_` 偏移，无需通过 `Error_num == 0x01` 检查。前 7 字节均为 `FF`，末字节依次为 `FC`、`FD`、`FE`、`FB`。 | 分支 1 使能，分支 0 置零 |
+| [`setMIT()`](../LIB/Motor/Src/Motor_DM.cpp#L80) | `DM_Id`，8 字节。[`float_to_uint()`](../LIB/Motor/Src/Motor_DM.cpp#L118) 先限幅，再将位置编码为 16 位，速度、Kp、Kd、前馈扭矩各编码为 12 位。 | 双爪、支撑 |
+| [`setTargetTotalAngle()`](../LIB/Motor/Src/Motor_DM.cpp#L66) | `DM_Id + 0x100`，8 字节。参数顺序为速度、角度，载荷顺序为位置、速度，各 4 字节。 | 未调用 |
+| [`setTargetRPM()`](../LIB/Motor/Src/Motor_DM.cpp#L74) | `DM_Id + 0x200`，4 字节速度。 | 双轮 |
+| [`setFORCEPOS()`](../LIB/Motor/Src/Motor_DM.cpp#L90) | `DM_Id + 0x300`，4 字节位置、2 字节速度、2 字节电流。设置函数只处理 J4310、J4340。 | 未调用 |
+| [`motorEnable()`](../LIB/Motor/Inc/Motor_DM.h#L85)、[`motorDisable()`](../LIB/Motor/Inc/Motor_DM.h#L86)、[`motorSetZero()`](../LIB/Motor/Inc/Motor_DM.h#L87)、[`motorClearErr()`](../LIB/Motor/Inc/Motor_DM.h#L88) | 特殊命令沿用最近的 `control_mode_` 偏移，无需通过 `Error_num == 0x01` 检查。前 7 字节均为 `FF`，末字节依次为 `FC`、`FD`、`FE`、`FB`。 | 五台启动使能，另有支撑单机调试分支 |
 
 ### 4.3　提交邮箱与发送完成
 
@@ -160,12 +159,14 @@ ID 由 [对象构造参数](../User/Setup/Src/Setup_ConfigInit.cpp#L6) 和 [打�
 | 4 | 接收中断 | [`can_diag_store_frame()`](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L16) 保存 `last_rx_frame`。远程帧、DLC 大于 8 的帧在入队前丢弃。读取出错则记录 `rx_read_error_count` 并退出本次循环。 |
 | 5 | 中断交给任务 | [`CANbus::pushRxFromISR()`](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L299) → [`RtosQueue::sendFromISR()`](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L332) → [`xQueueSendFromISR()`](../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h#L1216)。队列满时记录丢帧，处理完本轮后调用 `portYIELD_FROM_ISR()`。 |
 | 6 | CAN_Rx 任务 | [`CANbus::RxTask::run()`](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L422) → [`CANbus::rxTaskbody()`](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L305) → [`RtosQueue::recv()`](../LIB/BSP_Driver/Inc/BSP_Rtos.h#L346) → [`xQueueReceive()`](../Middlewares/Third_Party/FreeRTOS/Source/queue.c#L1277)。无报文时以 `portMAX_DELAY` 阻塞。 |
-| 7 | CAN_Rx 任务 | 遍历 `motorList_`，先检查 `m->bus() == this`，再调用 [`DM_Motor::matchesFrame()`](../LIB/Motor/Inc/Motor_DM.h#L68)。匹配成功的电机进入 [`DM_Motor::updateFeedback()`](../LIB/Motor/Src/Motor_DM.cpp#L9)。 |
-| 8 | 电机反馈解析 | `updateFeedback()` 再次校验匹配条件，提取状态、位置、速度、扭矩和两路温度，用 [`uint_to_float()`](../LIB/Motor/Src/Motor_DM.cpp#L112) 还原位置、速度和扭矩。解析结果保存在电机对象中。 |
+| 7 | CAN_Rx 任务 | 遍历同总线电机，调用 [`receiveFeedback()`](../LIB/Motor/Inc/Motor_Base.h#L73)。只有 [`matchesFrame()`](../LIB/Motor/Inc/Motor_DM.h#L68) 匹配时才调用 [`updateFeedback()`](../LIB/Motor/Src/Motor_DM.cpp#L9)，更新该电机的 `last_feedback_tick_` 和 `feedback_count_`。 |
+| 8 | 电机反馈解析 | `updateFeedback()` 再次校验匹配条件，提取状态、位置、速度、扭矩和两路温度，用 [`uint_to_float()`](../LIB/Motor/Src/Motor_DM.cpp#L108) 还原位置、速度和扭矩。解析结果保存在电机对象中。 |
 
-**以支撑电机为例**，匹配条件为标准数据帧、`ID == 0x005`、`DLC == 8`、`(data[0] & 0x0F) == 5`。若首字节为 `0x15`，其低四位匹配电机 5，高四位使 `Error_num` 更新为 1，随后常规 MIT 帧的状态检查可以通过。
+**只接右爪时**，在 Keil Watch 展开 `testdemo.claw_r_motor_` 或 `ClawRight_Motor`。先看基类的 `feedback_count_` 是否递增，再看 `p_int`、`v_int`、`angle`、`speed` 和 `Error_num`。`claw_r_motor_param_` 保存控制目标，静止时反馈值也可能一直相同。
 
-上层可用 [`getErrorNum()`](../LIB/Motor/Inc/Motor_DM.h#L102) 读取状态，[`getAngle()`](../LIB/Motor/Src/Motor_DM.cpp#L105) 经 [`APP_Math::fmod()`](../LIB/APP/Src/APP_Math.cpp#L12) 取角度余数，[`getTotalAngle()`](../LIB/Motor/Inc/Motor_DM.h#L96) 将当前反馈角转换为度。[`getCurrentVel()`](../LIB/Motor/Inc/Motor_DM.h#L92)、[`getCurrentPos()`](../LIB/Motor/Inc/Motor_DM.h#L93) 返回原始编码值，[`getCurrentID()`](../LIB/Motor/Inc/Motor_DM.h#L94) 返回控制 ID。这些是读取接口，当前 `loop()` 没有主动调用它们。
+- `g_can_diag[0].rx_frame_count` 不增长时，先确认 CAN1 上有发给右爪的使能帧，以及电机的 Slave ID、控制模式和波特率。
+- 若收到帧但右爪计数不增长，查看 `last_rx_frame` 和 `last_unmatched_frame`。右爪要求标准数据帧、ID 为 `0x002`、DLC 为 8，首字节低四位为 2。`0x02` 和 `0x12` 都会更新位置，只有后者报告已使能。实际 Master ID 若不同，应核对[构造参数](../User/Setup/Src/Setup_ConfigInit.cpp#L7)和电机配置。
+- 五台一起接入时，逐台检查计数和状态。总线的 `rx_matched_frame_count` 汇总所有电机，不能证明五台都在应答。
 
 <a id="error"></a>
 ## 6　错误处理与 Bus-off 恢复
@@ -196,3 +197,12 @@ ID 由 [对象构造参数](../User/Setup/Src/Setup_ConfigInit.cpp#L6) 和 [打�
 | 是否发生丢帧或总线故障 | [中断筛选](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L499) → [错误快照](../LIB/BSP_Driver/Src/BSP_CAN.cpp#L31) | `rx_remote_drop_count`、`rx_invalid_dlc_count`、`rx_queue_drop_count`、`bus_off_count`、`last_hal_error`、`esr`、`tec`、`rec`。 |
 
 调试 1 ms 周期时，先观察计数器变化。断点会暂停 CPU，反复停在中断里会改变收发时序。
+
+### 主机回归测试
+
+在项目根目录用 PowerShell 编译并运行[五电机测试](../Tests/CAN/test_dm_motors.cpp)。测试只依赖 C++11 编译器，覆盖目标刷新、使能、分发、故障与超时。
+
+```powershell
+g++ -std=c++11 -O2 -ILIB/Motor/Inc -ILIB/APP/Inc -ILIB/BSP_Driver/Inc LIB/Motor/Src/Motor_DM.cpp LIB/APP/Src/APP_Math.cpp Tests/CAN/test_dm_motors.cpp -o "$env:TEMP/test_dm_motors.exe"
+& "$env:TEMP/test_dm_motors.exe"
+```

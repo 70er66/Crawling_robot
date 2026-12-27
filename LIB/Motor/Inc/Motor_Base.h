@@ -69,6 +69,23 @@ public:
         return false;
     }
 
+    // 仅对通过该电机协议校验的反馈计数。静止时位置不变也能判断通信是否正常。
+    bool receiveFeedback(const CanFrame& cf, uint32_t tick)
+    {
+        if (!matchesFrame(cf))
+            return false;
+        updateFeedback(cf);
+        last_feedback_tick_ = tick;
+        ++feedback_count_;
+        return true;
+    }
+
+    bool hasRecentFeedback(uint32_t now, uint32_t timeout_ticks) const
+    {
+        return feedback_count_ != 0U && now - last_feedback_tick_ < timeout_ticks;
+    }
+    uint32_t getFeedbackCount() const { return feedback_count_; }
+
     float get_GearRatio() const { return GEAR_RATIO; }
     float get_inv_GearRatio() const { return inv_GEAR_RATIO_; }
     float getTargetRPM() const { return target_rpm_; }
@@ -120,6 +137,8 @@ protected:
 
     uint16_t control_cnt = 0; // 控制周期计数器，用于实现不同频率的控制逻辑
 private:
+    volatile uint32_t feedback_count_ = 0;
+    volatile uint32_t last_feedback_tick_ = 0;
     uint16_t control_Frequency_ = 1000; // 默认控制频率 Hz，重设的控制频率必须是100的整数倍
 
 };

@@ -79,7 +79,7 @@ public:
 //以下函数用于设置目标值及切换电机模式
 /*------------------------------------------------------------------------------------*/	
 	void setTargetTotalAngle(float v_target ,float totalAngle_set); 
-    void setTargetRPM(float rpm_set);
+    void setTargetRPM(float rpm_set) override;
 	void setMIT(float pos,float vel,float kp, float kd ,float t_ff);
 	void setFORCEPOS(float pos ,float vel ,float i);
 	void motorEnable(void){dm_mode_=MOTOR_ENABLE_MODE;}
@@ -99,15 +99,23 @@ public:
 	
 	float uint_to_float(int x_int, float x_min, float x_max, int bits);
 	int float_to_uint(float x,float x_min, float x_max, int bits);
-	uint8_t getErrorNum(){return Error_num;}
+	uint8_t getErrorNum() const {return Error_num;}
 
 
 private:
+	// 目标每 1 ms 刷新，CAN 每 2 ms 打包。保留未打包的使能请求和最新的控制模式。
+	void selectControlMode(DM_MOTOR_MODE mode)
+	{
+		control_mode_ = mode;
+		if (dm_mode_ != MOTOR_ENABLE_MODE)
+			dm_mode_ = mode;
+	}
+
 //以下变量用于保存反馈帧解析得到的数据
 /*------------------------------------------------------------------------------------*/
 	uint32_t Master_Id;                         //反馈帧 ID（Master ID）
 	uint32_t DM_Id;                             //配置的电机 ID，不能被反馈低四位覆盖
-	uint8_t Error_num = 0;                          //电机错误码
+	volatile uint8_t Error_num = 0;                 // CAN_Rx 更新，控制及发送任务读取
 	
 	int p_int=0,v_int=0,i_int=0,T_Mos_int=0,T_Rotor_int=0;
 	float angle=0.0f,speed=0.0f,tarque=0.0f,T_mos=0.0f,T_Rotor=0.0f; //角度、速度、扭矩

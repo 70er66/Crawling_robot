@@ -22,14 +22,14 @@ extern "C" {
 #include "APP_ChassisSolving.h"
 #include "Module_Elrs.h"
 
-#define R_WHEEL_LEFT   0.1f
-#define R_WHEEL_RIGHT  0.1f
-#define DLR            0.2f
+#define R_WHEEL_LEFT   0.0725f
+#define R_WHEEL_RIGHT  0.0725f
+#define DLR            0.15f
 #define CLAW_MAX_ANGLE  60.0f
 #define CLAW_MIN_ANGLE  -60.0f
 #define SUPPORT_MAX_ANGLE  60.0f
-#define SUPPORT_MIN_ANGLE  0
-#define WHEEL_MAX_SPEED  1.0f
+#define SUPPORT_MIN_ANGLE  -60.0f
+#define WHEEL_MAX_SPEED  57.6f
 #define MOTOR_MAX_SPEED  45.0f // 除底盘电机外所有电机可以运行的最大瞬时速度
 
 namespace DMMotorTest
@@ -52,16 +52,25 @@ namespace DMMotorTest
 		STATE_STOP	
 	}DemoState;
 
-	typedef struct
+	struct StateFlag
 	{
 		float now_time = 0.0f;  //全局时间戳
-		bool is_calibrate = false;
-		bool is_motor_enable = false;
-		bool is_motor_setzero = false;//电机上电初始化标志位
+		bool is_calibrate = false;    // 五台首次全部就绪后置位
+		bool is_motor_enable = false; // 当前五台反馈均新鲜且状态为 1
+		bool is_motor_setzero = true;//电机上电初始化标志位
 
 		bool is_roll_init = false;
 
-	}StateFlag;
+	};
+
+	struct MotorReversed
+	{
+		int claw_l_reversed = 1;
+		int claw_r_reversed = 1;
+		int wheel_l_reversed = -1;
+		int wheel_r_reversed = 1;
+		int support_reversed = -1;
+	};
 }
 
 class DMMotorTestDemo:public RtosTask
@@ -165,15 +174,17 @@ public:
 	void update();
 	
 private:
-	float angle_=0.0f;
-	float speed_=0.0f;
+	bool checkMotorFeedback(bool request_enable);
+	bool enable_requested_ = false;
+	TickType_t last_enable_tick_ = 0;
+	float roll_init_ = 0.0f;
 	DM_Motor* claw_l_motor_=nullptr;
 	DM_Motor* claw_r_motor_=nullptr;
 	DM_Motor* wheel_l_motor_=nullptr;
 	DM_Motor* wheel_r_motor_=nullptr;
 	DM_Motor* support_motor_=nullptr;
 	
-	uint8_t test_num_=0;
+	uint8_t test_num_=0xFF; // 上电不执行支撑电机单机测试
 	DMMotorTest::MotorControlParam claw_l_motor_param_={0,0,0,0,0};
 	DMMotorTest::MotorControlParam claw_r_motor_param_={0,0,0,0,0};
 	DMMotorTest::MotorControlParam wheel_l_motor_param_={0,0,0,0,0};
@@ -184,7 +195,9 @@ private:
 	DMMotorTest::StateFlag state_flag_; 
 	Chassis_solving Chassis_{R_WHEEL_LEFT,R_WHEEL_RIGHT,DLR};
 	AirData AirData_;
+	DMMotorTest::MotorReversed MotorReversed_;
 	float pi = 3.1415926;
+	float target_v=0.0f,target_w=0.0f,claw_angle=0.0f,support_angle=0.0f,roll_offset=0.0f;
 	
 };
 

@@ -2,139 +2,152 @@
 
 DMMotorTestDemo::DMMotorTestDemo():RtosTask("DMMotorTestDemo",1)
 {
-	
 }
-
 
 void DMMotorTestDemo::update()
 {
+	claw_l_motor_param_.angle=claw_l_motor_param_.angle*MotorReversed_.claw_l_reversed;
+    claw_l_motor_param_.speed=claw_l_motor_param_.speed*MotorReversed_.claw_l_reversed;
+    wheel_l_motor_param_.speed=180*wheel_l_motor_param_.speed*MotorReversed_.wheel_l_reversed/pi;
+    claw_r_motor_param_.speed=claw_r_motor_param_.speed*MotorReversed_.claw_r_reversed;
+	claw_r_motor_param_.angle=claw_r_motor_param_.angle*MotorReversed_.claw_r_reversed;
+	wheel_r_motor_param_.speed=180*wheel_r_motor_param_.speed*MotorReversed_.wheel_r_reversed/pi;
+	support_motor_param_.angle=support_motor_param_.angle*MotorReversed_.support_reversed;
+    support_motor_param_.speed=support_motor_param_.speed*MotorReversed_.support_reversed;
+	support_motor_param_.torque=support_motor_param_.torque*MotorReversed_.support_reversed;
+    // 在同一轮提交五台电机的目标。MIT 角度、速度由驱动统一换算。
+    const auto set_joint = [this](DM_Motor* motor, const DMMotorTest::MotorControlParam& p,
+                                  float min_angle, float max_angle)
+    {
+        motor->setMIT(constrain(p.angle, min_angle, max_angle),
+                      constrain(p.speed, -MOTOR_MAX_SPEED, MOTOR_MAX_SPEED),
+                      p.Kp, p.Kd, p.torque);
+    };
 
-    // 更新电机状态
+        set_joint(claw_l_motor_, claw_l_motor_param_, CLAW_MIN_ANGLE, CLAW_MAX_ANGLE);
+        set_joint(claw_r_motor_, claw_r_motor_param_, CLAW_MIN_ANGLE, CLAW_MAX_ANGLE);
+        set_joint(support_motor_, support_motor_param_, SUPPORT_MIN_ANGLE, SUPPORT_MAX_ANGLE);
 
-    constrain(claw_l_motor_param_.angle, CLAW_MIN_ANGLE, CLAW_MAX_ANGLE);
-    constrain(claw_r_motor_param_.angle, CLAW_MIN_ANGLE, CLAW_MAX_ANGLE);
-    constrain(support_motor_param_.angle, SUPPORT_MIN_ANGLE, SUPPORT_MAX_ANGLE);
-    constrain(wheel_l_motor_param_.speed, -WHEEL_MAX_SPEED/R_WHEEL_LEFT, WHEEL_MAX_SPEED/R_WHEEL_LEFT);
-    constrain(wheel_r_motor_param_.speed, -WHEEL_MAX_SPEED/R_WHEEL_RIGHT, WHEEL_MAX_SPEED/R_WHEEL_RIGHT);
-    constrain(claw_l_motor_param_.speed, -MOTOR_MAX_SPEED, MOTOR_MAX_SPEED);
-    constrain(claw_r_motor_param_.speed, -MOTOR_MAX_SPEED, MOTOR_MAX_SPEED);
-    constrain(support_motor_param_.speed, -MOTOR_MAX_SPEED, MOTOR_MAX_SPEED);
-	
-	rad_to_deg(&claw_l_motor_param_.angle);
-	rad_to_deg(&claw_r_motor_param_.angle);
-	rad_to_deg(&wheel_l_motor_param_.speed);
-	rad_to_deg(&wheel_r_motor_param_.speed);
-	rad_to_deg(&claw_r_motor_param_.speed);
-	rad_to_deg(&claw_r_motor_param_.speed);
-	rad_to_deg(&support_motor_param_.angle);
-	rad_to_deg(&support_motor_param_.speed);
-	
-	
-	
-    this->claw_l_motor_->setMIT(claw_l_motor_param_.angle,claw_l_motor_param_.speed,claw_l_motor_param_.Kp,claw_l_motor_param_.Kd,claw_l_motor_param_.torque);
-    this->claw_r_motor_->setMIT(claw_r_motor_param_.angle,claw_r_motor_param_.speed,claw_r_motor_param_.Kp,claw_r_motor_param_.Kd,claw_r_motor_param_.torque);
-    this->wheel_l_motor_->setTargetRPM(wheel_l_motor_param_.speed);
-    this->wheel_r_motor_->setTargetRPM(wheel_r_motor_param_.speed);
-    this->support_motor_->setMIT(support_motor_param_.angle,support_motor_param_.speed,support_motor_param_.Kp,support_motor_param_.Kd,support_motor_param_.torque);
+    const float left_limit = WHEEL_MAX_SPEED / R_WHEEL_LEFT;
+    const float right_limit = WHEEL_MAX_SPEED / R_WHEEL_RIGHT;
+    wheel_l_motor_->setTargetRPM(constrain(wheel_l_motor_param_.speed, -left_limit, left_limit));
+    wheel_r_motor_->setTargetRPM(constrain(wheel_r_motor_param_.speed, -right_limit, right_limit));
 }
 
 void DMMotorTestDemo::loop()
 {
     state_flag_.now_time = TimeStamp::getInstance().getSeconds();
+    Elrs& receiver = Elrs::getInstance(&huart6);
+    AirData_ = receiver.isOnline() ? receiver.getAirData() : AirData{};
 
-    AirData_= Elrs::getInstance(&huart6).getAirData();
-
-
-    if(!state_flag_.is_calibrate)
+    if (!state_flag_.is_calibrate)
     {
-        demo_state_ = DMMotorTest::STATE_CALIBRATE;
+        state_flag_.is_calibrate = Calibrate();
+        state_flag_.is_motor_enable = state_flag_.is_calibrate;
+        demo_state_ = state_flag_.is_calibrate ? DMMotorTest::STATE_MANUAL : DMMotorTest::STATE_CALIBRATE;
+    }
+    else
+    {
+        // 正常运行后不自动重新使能已失能或故障的电机。
+        state_flag_.is_motor_enable = checkMotorFeedback(false);
     }
 
-//	DMMotorTestDemo::demo_state_ = DMMotorTest::STATE_MANUAL;
+    if (!state_flag_.is_motor_enable)
+    {
+        // 等待期间已上线的电机仍然收发，但不执行整机运动目标。
+        Stop();
+    }
+    else
+    {
+        switch (demo_state_)
+        {
+            case DMMotorTest::STATE_MANUAL:
+                Manual();
+                break;
+            case DMMotorTest::STATE_AUTO:
+                Auto();
+                break;
+            case DMMotorTest::STATE_IDEL:
+                Idel();
+                break;
+            default:
+                Stop();
+                break;
+        }
+    }
+
 
     update();
 
-
-
-	switch (test_num_)
+    // 仅在显式选择单机测试时覆盖支撑电机，正常运行保持 0xFF。
+    switch (test_num_)
     {
         case 0:
-            this->support_motor_->motorSetZero();
+            support_motor_->motorSetZero();
             break;
         case 1:
-            this->support_motor_->motorEnable();
+            support_motor_->motorEnable();
             break;
         case 2:
-            this->setSupport_Angel(60.0f,10.0f,0.1f,0.1f,0.0f);
-            break;
-        default:
-            break;
-    }
-
-    switch (demo_state_)
-    {
-        case DMMotorTest::STATE_CALIBRATE:
-            if(Calibrate())
-            {
-               state_flag_.is_calibrate = true;
-            }
-            break;
-        case DMMotorTest::STATE_MANUAL:
-            Manual();
-            break;
-        case DMMotorTest::STATE_AUTO:
-            Auto();
-            break;
-        case DMMotorTest::STATE_IDEL:
-            Idel();
-            break;
-        case DMMotorTest::STATE_STOP:
-            Stop();
+            if (state_flag_.is_motor_enable)
+                support_motor_->setMIT(60.0f, 10.0f, 0.1f, 0.1f, 0.0f);
             break;
         default:
             break;
     }
 }
 
-
-
+bool DMMotorTestDemo::checkMotorFeedback(bool request_enable)
+{
+    const TickType_t now = xTaskGetTickCount();
+    const TickType_t timeout = pdMS_TO_TICKS(100);
+    DM_Motor* motors[] = {claw_l_motor_, claw_r_motor_, wheel_l_motor_, wheel_r_motor_, support_motor_};
+    bool ready = true;
+    for (DM_Motor* motor : motors)
+    {
+        const uint8_t status = motor->getErrorNum();
+        if (status == 0x01U && motor->hasRecentFeedback(now, timeout))
+            continue;
+        ready = false;
+        if (request_enable && status == 0U)
+            motor->motorEnable();
+    }
+    return ready;
+}
 
 bool DMMotorTestDemo::Calibrate()
 {
-    if(!state_flag_.is_motor_enable)
+    // 启动时只重试未使能的电机。收到故障码时不自动清错或强行使能。
+    const TickType_t now = xTaskGetTickCount();
+    const bool retry = !enable_requested_ || now - last_enable_tick_ >= pdMS_TO_TICKS(100);
+    if (retry)
     {
-        this->support_motor_->motorEnable();
-        this->claw_l_motor_->motorEnable();
-        this->claw_r_motor_->motorEnable();
-        this->wheel_l_motor_->motorEnable();
-        this->wheel_r_motor_->motorEnable();
-        state_flag_.is_motor_enable = true;
+        last_enable_tick_ = now;
+        enable_requested_ = true;
     }
-    if(this->support_motor_->getErrorNum()==0x01&&wheel_l_motor_->getErrorNum()==0x01
-        &&wheel_r_motor_->getErrorNum()==0x01&&claw_l_motor_->getErrorNum()==0x01
-        &&claw_r_motor_->getErrorNum()==0x01)
-    {
-        DMMotorTestDemo::demo_state_ = DMMotorTest::STATE_MANUAL;
-        return true;
-       
-    }else{
-        return false;
-    }
+    return checkMotorFeedback(retry);
 }
 
 bool DMMotorTestDemo::Manual()
 {
-    if(!state_flag_.is_roll_init)
+
+    if (!state_flag_.is_roll_init)
     {
-        float roll_init = AirData_.roll;
+        roll_init_ = AirData_.roll;
         state_flag_.is_roll_init = true;
     }
-    float roll_init = AirData_.roll;
 
-    float target_v=0.0f,target_w=0.0f,claw_angle=0.0f;
+   if(!state_flag_.is_motor_setzero)
+   {
+    claw_l_motor_->motorSetZero();
+    claw_r_motor_->motorSetZero();
+    support_motor_->motorSetZero();
+    state_flag_.is_motor_setzero = true;
+   }
+   
     if(AirData_.stick_r_y>5.0f||AirData_.stick_r_y<-5.0f)
     {
-        target_v=AirData_.stick_l_y*0.01;
+        target_v=AirData_.stick_r_y*0.01;
     }else
     {
         target_v=0.0f;
@@ -162,21 +175,15 @@ bool DMMotorTestDemo::Manual()
         //do nothing
     }
 
-
-    float roll_offset = AirData_.roll - roll_init;
-    if(roll_offset>=0)
-    {
-        float support_angle = roll_offset/200*60.0f;
-        setSupport_Angel(support_angle,10.0f,0.1f,0.1f,0.0f);
-
-    }else{
-        //do nothing
-    }
-  
-    Chassis_.VelToDeg(target_v,target_w);
-    wheel_l_motor_param_.speed=Chassis_.Get_w_left();
-    wheel_r_motor_param_.speed=Chassis_.Get_w_right();
     
+	
+   roll_offset = AirData_.roll - roll_init_;
+    support_angle = constrain(-roll_offset * 0.3f, SUPPORT_MIN_ANGLE, SUPPORT_MAX_ANGLE);
+    setSupport_Angel(support_angle, 10.0f, 20.0f, 10.0f, 1.5f);
+
+    Chassis_.VelToDeg(target_v, target_w);
+    wheel_l_motor_param_.speed = Chassis_.Get_w_left();
+    wheel_r_motor_param_.speed = Chassis_.Get_w_right();
     return true;
 }
 
@@ -187,6 +194,13 @@ bool DMMotorTestDemo::Auto()
 
 void DMMotorTestDemo::Stop()
 {
+    // MIT 零增益、零前馈和轮速 0，不向驱动器写入新零点。
+    claw_l_motor_param_ = {};
+    claw_r_motor_param_ = {};
+    wheel_l_motor_param_ = {};
+    wheel_r_motor_param_ = {};
+    support_motor_param_ = {};
+    state_flag_.is_roll_init = false;
 }
 
 void DMMotorTestDemo::Idel()
